@@ -313,6 +313,17 @@ body{background:#05060f}
 .pill.out{background:#e11d2e;border-color:#e11d2e;color:#fff}
 .category.cat-nsw1{background:linear-gradient(135deg,#e60012,#7a000a)}
 .category.cat-nsw1 img{object-fit:contain;object-position:right center;opacity:1;mix-blend-mode:multiply;padding:8px 8px 8px 42%}
+/* Barra de filtros más visible */
+.section-head h2{text-shadow:0 2px 14px #000a}
+#productos .section-head p{color:#dbe7ff;font-size:14px}
+.toolbar{background:#0a0f2ae0;border:1px solid #2b3a78;border-radius:14px;padding:16px;gap:14px;box-shadow:0 0 30px #00d9ff22}
+#filters .filter{background:#161d45;border:2px solid #34447f;color:#fff;font-size:13px;font-weight:900;padding:11px 16px;border-radius:999px}
+#filters .filter:hover{background:#1c2658;border-color:var(--cyan);color:#fff}
+#filters .filter.active{background:var(--cyan);border-color:var(--cyan);color:#06121a;box-shadow:0 0 16px #00d9ff77}
+.toolbar .sort{background:#161d45;color:#fff;border:2px solid #34447f;border-radius:10px;padding:11px 14px;font-size:13px;font-weight:bold}
+.toolbar .sort option{color:#111;background:#fff}
+.count{display:inline-block;background:#0a0f2ae0;border:1px solid #2b3a78;border-radius:999px;padding:6px 14px;color:#7ae8ff;font-size:13px;font-weight:bold;margin:-4px 0 16px}
+@media(max-width:600px){.toolbar{padding:12px}#filters .filter{font-size:12px;padding:9px 12px}}
 @media(min-width:601px){.header{position:sticky;top:0}}
 @media(max-width:900px){.top{gap:15px;padding:16px 18px}.products{grid-template-columns:repeat(3,minmax(0,1fr))}.categories,.benefits{grid-template-columns:repeat(2,1fr)}main{padding:0 18px}.action-text{display:none}}
 @media(max-width:600px){html{scroll-padding-top:20px}.promo{font-size:10px}.top{padding:14px;flex-wrap:wrap;gap:12px}.logo img{height:68px}.search{order:3;flex-basis:100%;max-width:none}.nav-inner{padding:0 15px;gap:22px}main{padding:0 12px}.hero{min-height:290px;margin-top:14px}.hero-content{padding:30px 23px}.hero-decoration{right:0;font-size:115px}.hero h1{font-size:35px}.hero p{font-size:13px}.benefits{gap:8px}.benefit{padding:12px 8px;gap:8px}.benefit .emoji{font-size:21px}.benefit strong,.benefit small{font-size:10px}.section-head h2{font-size:19px}.categories{gap:9px}.category{padding:15px 10px;gap:9px}.category .icon{font-size:26px}.category strong{font-size:11px}.category small{font-size:10px}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.product-image{height:auto}.product-info{padding:10px}.product h3{font-size:12px;min-height:51px}.price{font-size:18px}.buy,.filter{font-size:10px;padding:10px 4px}.promo-banner{padding:22px 16px;flex-direction:column;align-items:flex-start}.footer-inner{padding:30px 18px;grid-template-columns:1fr 1fr;gap:22px}.footer-brand{grid-column:1/-1}}
