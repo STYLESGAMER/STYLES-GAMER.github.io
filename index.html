@@ -3,17 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#e10600">
+<meta name="theme-color" content="#05060f">
 <title>STYLES GAMER | Tienda Gamer en Bolivia</title>
 <meta name="description" content="Videojuegos, consolas y accesorios gamer en Bolivia. Precios en Bs y pedidos por WhatsApp.">
 <meta property="og:title" content="STYLES GAMER | Tienda Gamer">
 <meta property="og:description" content="Videojuegos, consolas y accesorios gamer. Precios en Bs.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://styles-gamer.github.io/">
+<meta property="og:image" content="https://styles-gamer.github.io/hero.jpg">
+<link rel="canonical" href="https://styles-gamer.github.io/">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
 <style>
 :root{--bg:#f5f5f7;--dark:#111116;--cyan:#00d9ff;--red:#ee243c;--text:#22232a;--muted:#777985;--card:#fff;--line:#e9e9ed}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:130px}
+html{scroll-behavior:smooth;scroll-padding-top:160px}
 body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--text);background:var(--bg)}
 a{color:inherit;text-decoration:none}
 button,input,select{font:inherit}
@@ -69,7 +72,7 @@ main{max-width:1300px;margin:auto;padding:0 24px}
 .products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}
 .product{background:var(--card);border:1px solid var(--line);border-radius:7px;overflow:hidden;min-width:0;transition:transform .2s,box-shadow .2s;display:flex;flex-direction:column}
 .product:hover{transform:translateY(-3px);box-shadow:0 8px 25px #15151d1f}
-.product-image{aspect-ratio:1/1;position:relative;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.product-image{aspect-ratio:1/1;position:relative;isolation:isolate;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .product-image img{width:100%;height:100%;object-fit:contain;transition:transform .25s}
 .product:hover img{transform:scale(1.05)}
 .product-emoji{font-size:75px}
@@ -162,7 +165,7 @@ footer a:hover{color:var(--cyan)}
 .crumbs strong{color:var(--text)}
 .d-main{display:grid;grid-template-columns:1.1fr 1fr;gap:40px}
 .gallery-d{display:grid;grid-template-columns:84px 1fr;gap:12px;align-items:start}
-.gallery-d:not(:has(.thumbs)){grid-template-columns:1fr}
+.gallery-d.one{grid-template-columns:1fr}
 .thumbs{display:flex;flex-direction:column;gap:10px}
 .thumb{border:2px solid var(--line);border-radius:6px;background:#fff;padding:0;height:84px;overflow:hidden}
 .thumb.on{border-color:var(--cyan)}
@@ -333,6 +336,7 @@ body{background:#05060f}
 </head>
 <body>
 <div class="bg" aria-hidden="true"><div class="bg-img"></div><div class="bg-sweep"></div><div class="bg-glow"></div><canvas id="fx"></canvas></div>
+<noscript><p style="margin:0;padding:14px;background:#fff3cd;color:#664d03;text-align:center;font-family:Arial,sans-serif">Esta tienda necesita JavaScript. Actívalo o escríbenos por WhatsApp al +591 68800449.</p></noscript>
 <a class="skip" href="#productos">Saltar al catálogo</a>
 <div class="promo">🎮 TÚ TIENDA DE CONFIANZA VIDEOJUEGOS, CONSOLAS Y ACCESORIOS</div>
 
@@ -439,17 +443,17 @@ body{background:#05060f}
     <div class="section-head"><h2>PRODUCTOS DESTACADOS</h2><p>Explora nuestro catálogo gamer.</p></div>
     <div class="toolbar">
       <div class="filters" id="filters">
-        <button class="filter active" data-category="Todos">Todos</button>
-        <button class="filter" data-category="Consolas">Consolas</button>
-        <button class="filter" data-category="Mandos PlayStation">Mandos PlayStation</button>
-        <button class="filter" data-category="Mandos Nintendo">Mandos Nintendo</button>
-        <button class="filter" data-category="Juegos PS5">Juegos PS5</button>
-        <button class="filter" data-category="Juegos PS4">Juegos PS4</button>
-        <button class="filter" data-category="Juegos NSW2">Juegos NSW2</button>
-        <button class="filter" data-category="Juegos NSW1">Juegos NSW1</button>
-        <button class="filter" data-category="Accesorios">Accesorios</button>
-        <button class="filter" data-category="Parlantes">Parlantes</button>
-        <button class="filter" data-category="Gift Cards">Gift Cards</button>
+        <button type="button" class="filter active" data-category="Todos">Todos</button>
+        <button type="button" class="filter" data-category="Consolas">Consolas</button>
+        <button type="button" class="filter" data-category="Mandos PlayStation">Mandos PlayStation</button>
+        <button type="button" class="filter" data-category="Mandos Nintendo">Mandos Nintendo</button>
+        <button type="button" class="filter" data-category="Juegos PS5">Juegos PS5</button>
+        <button type="button" class="filter" data-category="Juegos PS4">Juegos PS4</button>
+        <button type="button" class="filter" data-category="Juegos NSW2">Juegos NSW2</button>
+        <button type="button" class="filter" data-category="Juegos NSW1">Juegos NSW1</button>
+        <button type="button" class="filter" data-category="Accesorios">Accesorios</button>
+        <button type="button" class="filter" data-category="Parlantes">Parlantes</button>
+        <button type="button" class="filter" data-category="Gift Cards">Gift Cards</button>
       </div>
       <select class="sort" id="sort" aria-label="Ordenar productos">
         <option value="default">Ordenar: destacados</option>
@@ -464,10 +468,10 @@ body{background:#05060f}
     <div class="games" id="gamesPanel">
       <div class="g-card">
         <div class="g-tabs" id="gTabs">
-          <button class="g-tab" data-category="Juegos PS5">🎮 PS5</button>
-          <button class="g-tab" data-category="Juegos PS4">🎮 PS4</button>
-          <button class="g-tab" data-category="Juegos NSW2">🕹️ Switch 2</button>
-          <button class="g-tab" data-category="Juegos NSW1">🕹️ Switch</button>
+          <button type="button" class="g-tab" data-category="Juegos PS5">🎮 PS5</button>
+          <button type="button" class="g-tab" data-category="Juegos PS4">🎮 PS4</button>
+          <button type="button" class="g-tab" data-category="Juegos NSW2">🕹️ Switch 2</button>
+          <button type="button" class="g-tab" data-category="Juegos NSW1">🕹️ Switch</button>
         </div>
         <div class="g-head"><h3 id="gTitle">🎮 Juegos</h3><span id="gCount"></span></div>
         <div class="g-search">
@@ -542,20 +546,20 @@ body{background:#05060f}
 
 <section class="detail" id="detail" aria-label="Detalle del producto">
   <div class="d-bar"><div class="d-bar-in">
-    <button class="d-back" data-d-close>← Volver al catálogo</button>
-    <button class="action" data-d-cart aria-label="Abrir mi pedido">🛒 <span class="action-text">Mi pedido</span> <span class="cart-count" id="dCartCount">0</span></button>
+    <button type="button" class="d-back" data-d-close>← Volver al catálogo</button>
+    <button type="button" class="action" data-d-cart aria-label="Abrir mi pedido">🛒 <span class="action-text">Mi pedido</span> <span class="cart-count" id="dCartCount">0</span></button>
   </div></div>
   <div class="d-wrap" id="detailBody"></div>
 </section>
 <div class="overlay" id="overlay"></div>
 <aside class="drawer" id="drawer" aria-label="Mi pedido" aria-hidden="true">
-  <div class="drawer-head"><h2>🛒 Mi pedido</h2><button class="close" id="closeCart" aria-label="Cerrar">✕</button></div>
+  <div class="drawer-head"><h2>🛒 Mi pedido</h2><button type="button" class="close" id="closeCart" aria-label="Cerrar">✕</button></div>
   <div class="items" id="items"></div>
   <div class="drawer-foot">
     <div class="total"><span>Total</span><span id="total">Bs 0</span></div>
     <small style="color:#777">Total referencial. Confirma disponibilidad por WhatsApp.</small>
-    <button class="btn" id="sendOrder">ENVIAR PEDIDO POR WHATSAPP</button>
-    <button class="clear" id="clearCart">Vaciar pedido</button>
+    <button type="button" class="btn" id="sendOrder">ENVIAR PEDIDO POR WHATSAPP</button>
+    <button type="button" class="clear" id="clearCart">Vaciar pedido</button>
   </div>
 </aside>
 <div class="toast" id="toast" role="status"></div>
@@ -656,11 +660,12 @@ const PRODUCTS = [
 
 const $ = s => document.querySelector(s);
 const norm = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
 const money = v => "Bs " + Number(v).toLocaleString("es-BO");
 const find = id => PRODUCTS.find(p => p.id === Number(id));
 const hasPrice = p => p.price > 0;
 const priceTxt = p => hasPrice(p) ? money(p.price) : "Consultar precio";
-const discount = p => p.oldPrice > p.price ? Math.round((1 - p.price / p.oldPrice) * 100) : 0;
+const discount = p => p.price > 0 && p.oldPrice > p.price ? Math.round((1 - p.price / p.oldPrice) * 100) : 0;
 
 let category = "Todos", cart = {};
 try {
@@ -709,12 +714,12 @@ function renderProducts() {
     return `<article class="product">
       <div class="product-image" data-open="${p.id}">
         ${!p.stock ? '<span class="soldout">AGOTADO</span>' : ""}
-        <img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.remove()">
+        ${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" decoding="async" onerror="this.remove()">` : ""}
         <span class="product-emoji" style="position:absolute;z-index:-1">${p.emoji}</span>
       </div>
       <div class="product-info">
-        <div class="product-category">${p.category}</div>
-        <h3 data-open="${p.id}">${p.name}</h3>
+        <div class="product-category">${esc(p.category)}</div>
+        <h3 data-open="${p.id}">${esc(p.name)}</h3>
         <div class="prices"><span class="price${hasPrice(p) ? "" : " nop"}">${priceTxt(p)}</span>${p.stock ? '<span class="tag-ok">DISPONIBLE</span>' : ""}${d ? `<span class="off">-${d}%</span>` : ""}</div>
         <div class="buttons">
           <button class="buy" data-buy="${p.id}" ${p.stock ? "" : "disabled"}>CONSULTAR / COMPRAR</button>
@@ -776,19 +781,19 @@ function renderDetail() {
   const specs = p.specs || ["Categoría: " + p.category, "Precio en bolivianos (Bs)", "Consulta disponibilidad y entrega por WhatsApp"];
   const desc = p.description || "Consulta por WhatsApp todos los detalles de este producto, su disponibilidad y las formas de entrega.";
   $("#detailBody").innerHTML = `
-    <div class="crumbs"><a href="#" data-d-close>Inicio</a> / <a href="#productos" data-category="${p.category}">${p.category}</a> / <strong>${p.name}</strong></div>
+    <div class="crumbs"><a href="#" data-d-close>Inicio</a> / <a href="#productos" data-category="${esc(p.category)}">${esc(p.category)}</a> / <strong>${esc(p.name)}</strong></div>
     <div class="d-main">
-      <div class="gallery-d">
-        ${imgs.length > 1 ? `<div class="thumbs">${imgs.map((src, i) => `<button class="thumb ${i === dIdx ? "on" : ""}" data-d-thumb="${i}" aria-label="Foto ${i + 1}"><img src="${src}" alt="" onerror="this.remove()"></button>`).join("")}</div>` : ""}
+      <div class="gallery-d${imgs.length > 1 ? "" : " one"}">
+        ${imgs.length > 1 ? `<div class="thumbs">${imgs.map((src, i) => `<button class="thumb ${i === dIdx ? "on" : ""}" data-d-thumb="${i}" aria-label="Foto ${i + 1}"><img src="${esc(src)}" alt="" onerror="this.remove()"></button>`).join("")}</div>` : ""}
         <div class="stage">
           ${!p.stock ? '<span class="soldout">AGOTADO</span>' : ""}
           <span class="em">${p.emoji}</span>
-          <img src="${imgs[dIdx]}" alt="${p.name}" onerror="this.remove()">
+          ${imgs[dIdx] ? `<img src="${esc(imgs[dIdx])}" alt="${esc(p.name)}" onerror="this.remove()">` : ""}
           ${imgs.length > 1 ? `<button class="nav-a l" data-d-prev aria-label="Anterior">‹</button><button class="nav-a r" data-d-next aria-label="Siguiente">›</button><div class="dots">${imgs.map((src, i) => `<span class="dot ${i === dIdx ? "on" : ""}"></span>`).join("")}</div>` : ""}
         </div>
       </div>
       <div>
-        <h1 class="d-title">${p.name}</h1>
+        <h1 class="d-title">${esc(p.name)}</h1>
         <div class="sku">SKU: ${sku}</div>
         <div class="d-price"><span class="now${hasPrice(p) ? "" : " nop"}">${priceTxt(p)}</span>${d ? `<span class="off">-${d}%</span>` : ""}</div>
         <div class="pill ${p.stock ? "" : "out"}">${p.stock ? (p.qty ? p.qty + " disponibles" : "Disponible") : "Agotado"}</div>
@@ -806,8 +811,8 @@ function renderDetail() {
       </div>
     </div>
     <div class="d-cards">
-      <div class="d-card"><h2>Descripción del producto</h2><p>${desc}</p></div>
-      <div class="d-card"><h2>Especificaciones</h2><ul>${specs.map(x => `<li>${x}</li>`).join("")}</ul></div>
+      <div class="d-card"><h2>Descripción del producto</h2><p>${esc(desc)}</p></div>
+      <div class="d-card"><h2>Especificaciones</h2><ul>${specs.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>
     </div>`;
 }
 function showDetail(id) {
@@ -904,14 +909,13 @@ document.addEventListener("click", e => {
 
 $("#cartButton").onclick = () => setCart(true);
 $("#closeCart").onclick = $("#overlay").onclick = () => setCart(false);
-document.addEventListener("keydown", e => { if (e.key === "Escape") { setCart(false); closeDetail(); closeMenus(); } });
+document.addEventListener("keydown", e => { if (e.key === "Escape") { if ($("#drawer").classList.contains("open")) setCart(false); closeDetail(); closeMenus(); } });
 $("#clearCart").onclick = () => { cart = {}; renderCart(); };
 $("#sendOrder").onclick = () => {
   const lines = Object.keys(cart).map(id => `• ${cart[id]} x ${find(id).name} — ${money(find(id).price * cart[id])}`).join("\n");
   openWA(`Hola, quiero hacer este pedido en STYLES GAMER:\n\n${lines}\n\nTotal referencial: ${money(cartTotal())}\n¿Me confirman disponibilidad y entrega?`);
 };
 
-$("#showAll") && ($("#showAll").onclick = () => chooseCategory("Todos"));
 $("#searchForm").onsubmit = e => { e.preventDefault(); renderProducts(); $("#productos").scrollIntoView(); };
 $("#searchInput").oninput = () => { if (GAME_CATS.includes(category)) $("#gSearch").value = $("#searchInput").value; renderProducts(); };
 $("#sort").onchange = renderProducts;
@@ -981,7 +985,7 @@ async function loadCatalog() {
     const pos = {}; rows.forEach((r, i) => { const id = Number(get(r, "id")); if (id && !(id in pos)) pos[id] = i; });
     PRODUCTS.sort((a, b) => (pos[a.id] ?? 1e9) - (pos[b.id] ?? 1e9));
     for (let i = PRODUCTS.length - 1; i >= 0; i--) if (PRODUCTS[i].hidden) PRODUCTS.splice(i, 1);
-    Object.keys(cart).forEach(id => { if (!find(id)) delete cart[id]; });
+    Object.keys(cart).forEach(id => { if (!find(id) || !(find(id).price > 0)) delete cart[id]; });
     console.info("[Catálogo] filas leídas de la hoja:", rows.length, "| productos nuevos creados desde la hoja:", created.length ? created.join(" ; ") : "ninguno");
     renderProducts(); renderCart(); routeDetail();
   } catch (err) { console.warn("No se pudo cargar el catálogo de la hoja de cálculo:", err); }
@@ -989,6 +993,7 @@ async function loadCatalog() {
 
 /* Enlaces de WhatsApp */
 document.querySelectorAll(".wa").forEach(a => {
+  a.href = waLink("Hola, quiero consultar por los productos de STYLES GAMER.") || "#";
   a.onclick = e => { e.preventDefault(); openWA("Hola, quiero consultar por los productos de STYLES GAMER."); };
 });
 
@@ -1045,7 +1050,6 @@ const GAME_TITLES = {"Juegos PS5": "Juegos PS5", "Juegos PS4": "Juegos PS4", "Ju
 let GAMES = {}, GAME_DATES = {}, gamesState = "idle";
 
 /* -- funciones puras de juegos -- */
-const esc = s => String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
 const gameMatches = (g, q, onlyStock) => (!onlyStock || g.q > 0) && (!q || (q.length === 1 ? norm(g.n).startsWith(q) : norm(g.n).includes(q)));
 function gamePlatform(v) {
   const s = norm(String(v)).replace(/[^a-z0-9]+/g, " ").trim();
