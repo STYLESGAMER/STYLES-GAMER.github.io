@@ -327,6 +327,56 @@ body{background:#05060f}
 .toolbar .sort option{color:#111;background:#fff}
 .count{display:inline-block;background:#0a0f2ae0;border:1px solid #2b3a78;border-radius:999px;padding:6px 14px;color:#7ae8ff;font-size:13px;font-weight:bold;margin:-4px 0 16px}
 @media(max-width:600px){.toolbar{padding:12px}#filters .filter{font-size:12px;padding:9px 12px}}
+/* Carruseles de productos (como el video) */
+.view-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+.view-bar .count{margin:0}
+.view-toggle{background:#161d45;color:#fff;border:2px solid #34447f;border-radius:999px;padding:9px 16px;font-size:12px;font-weight:900}
+.view-toggle:hover{border-color:var(--cyan)}
+.car-rows{display:flex;flex-direction:column;gap:26px}
+.car-head{display:flex;align-items:baseline;gap:10px;margin:0 0 4px 2px}
+.car-head h3{margin:0;font-size:19px;color:#fff;text-shadow:0 2px 12px #000a}
+.car-head small{color:#9fb0d8;font-size:12px;font-weight:bold}
+.car{position:relative}
+.car-track{--n:4;--gap:16px;display:flex;gap:var(--gap);overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:10px 4px 20px;scroll-padding-left:4px;-webkit-overflow-scrolling:touch}
+.car-track::-webkit-scrollbar{display:none}
+.car-track .product{flex:0 0 calc((100% - var(--gap) * (var(--n) - 1)) / var(--n));scroll-snap-align:start}
+.car-track.drag,.nv-track.drag{scroll-snap-type:none;scroll-behavior:auto;cursor:grabbing;user-select:none}
+.car-btn{position:absolute;top:calc(50% - 22px);z-index:4;width:44px;height:44px;border-radius:50%;border:2px solid #34447f;background:#0a0f2aee;color:#fff;font-size:26px;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px #000a;transition:background .2s,border-color .2s,opacity .2s}
+.car-btn:hover{background:var(--cyan);border-color:var(--cyan);color:#06121a}
+.car-btn:disabled{opacity:.3;cursor:default;background:#0a0f2aee;border-color:#34447f;color:#fff}
+.car-btn.prev{left:-14px}.car-btn.next{right:-14px}
+.car.nobtn .car-btn{display:none}
+.buttons.ov{display:none}
+@media(hover:hover) and (pointer:fine){
+.buttons.st{display:none}
+.buttons.ov{display:grid;position:absolute;left:0;right:0;bottom:0;margin:0;padding:40px 10px 10px;gap:7px;background:linear-gradient(0deg,#000e 55%,transparent);opacity:0;transform:translateY(10px);transition:opacity .22s,transform .22s;z-index:3}
+.product:hover .buttons.ov,.product:focus-within .buttons.ov{opacity:1;transform:none}
+}
+@media(max-width:1100px){.car-track{--n:3}}
+@media(max-width:700px){.car-track{--n:2;--gap:10px}.car-btn{width:36px;height:36px;font-size:22px;top:calc(50% - 18px)}.car-btn.prev{left:-6px}.car-btn.next{right:-6px}}
+/* Novedades */
+.nv{position:relative}
+.nv-track{position:relative;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:12px 11% 32px}
+.nv.one .nv-track{padding:12px 0 32px}
+.nv-track::-webkit-scrollbar{display:none}
+.nv-slide{flex:0 0 78%;aspect-ratio:1.9/1;scroll-snap-align:center;position:relative;border-radius:16px;overflow:hidden;cursor:pointer;border:3px solid #2b3a78;background:linear-gradient(135deg,#1b2a6b,#5b1f8a 55%,#b0267a);opacity:.5;transform:scale(.93);transition:opacity .35s,transform .35s,box-shadow .35s,border-color .35s}
+.nv.one .nv-slide{flex-basis:100%}
+.nv-slide.on{opacity:1;transform:none;border-color:#7c5cff;box-shadow:0 0 34px #7c5cff66}
+.nv-slide:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.nv-emoji{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:clamp(60px,12vw,150px);opacity:.3}
+.nv-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.nv-cap{position:absolute;left:0;right:0;bottom:0;padding:50px 22px 20px;background:linear-gradient(0deg,#000d,transparent);color:#fff;pointer-events:none}
+.nv-cap b{display:block;font-size:clamp(18px,3vw,34px);line-height:1.1;text-shadow:0 2px 14px #000}
+.nv-cap em{display:block;font-style:normal;font-size:clamp(12px,1.6vw,16px);color:#dbe7ff;margin-top:4px}
+.nv-cap span{display:inline-block;margin-top:10px;background:var(--cyan);color:#06121a;font-weight:900;font-size:12px;padding:7px 13px;border-radius:999px}
+.nv-btn{position:absolute;z-index:4;top:calc(50% - 30px);width:48px;height:48px;border-radius:50%;border:0;background:transparent;color:#fff;font-size:46px;line-height:1;text-shadow:0 2px 10px #000}
+.nv-btn.l{left:calc(5.5% - 24px)}.nv-btn.r{right:calc(5.5% - 24px)}
+.nv-btn:hover{color:var(--cyan)}
+.nv.one .nv-btn,.nv.one .nv-dots{display:none}
+.nv-dots{position:absolute;left:0;right:0;bottom:6px;display:flex;justify-content:center;gap:8px;z-index:4}
+.nv-dot{width:10px;height:10px;border-radius:999px;border:0;background:#ffffff59;padding:0;transition:width .25s,background .25s}
+.nv-dot.on{background:#fff;width:28px}
+@media(max-width:700px){.nv-track{padding:10px 6% 30px}.nv-slide{flex-basis:88%;aspect-ratio:1.5/1}.nv-btn{display:none}}
 @media(min-width:601px){.header{position:sticky;top:0}}
 @media(max-width:900px){.top{gap:15px;padding:16px 18px}.products{grid-template-columns:repeat(3,minmax(0,1fr))}.categories,.benefits{grid-template-columns:repeat(2,1fr)}main{padding:0 18px}.action-text{display:none}}
 @media(max-width:600px){html{scroll-padding-top:20px}.promo{font-size:10px}.top{padding:14px;flex-wrap:wrap;gap:12px}.logo img{height:68px}.search{order:3;flex-basis:100%;max-width:none}.nav-inner{padding:0 15px;gap:22px}main{padding:0 12px}.hero{min-height:290px;margin-top:14px}.hero-content{padding:30px 23px}.hero-decoration{right:0;font-size:115px}.hero h1{font-size:35px}.hero p{font-size:13px}.benefits{gap:8px}.benefit{padding:12px 8px;gap:8px}.benefit .emoji{font-size:21px}.benefit strong,.benefit small{font-size:10px}.section-head h2{font-size:19px}.categories{gap:9px}.category{padding:15px 10px;gap:9px}.category .icon{font-size:26px}.category strong{font-size:11px}.category small{font-size:10px}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.product-image{height:auto}.product-info{padding:10px}.product h3{font-size:12px;min-height:51px}.price{font-size:18px}.buy,.filter{font-size:10px;padding:10px 4px}.promo-banner{padding:22px 16px;flex-direction:column;align-items:flex-start}.footer-inner{padding:30px 18px;grid-template-columns:1fr 1fr;gap:22px}.footer-brand{grid-column:1/-1}}
@@ -400,6 +450,7 @@ body{background:#05060f}
         <div class="dd-item"><a href="#productos" data-category="Gift Cards" data-q="fortnite">Fortnite</a></div>
         </div>
       </div>
+      <a href="#novedades">Novedades</a>
       <a href="#ofertas">Ofertas</a>
       <a href="#contacto">Contacto</a>
     </div>
@@ -416,6 +467,16 @@ body{background:#05060f}
     </div>
     <div class="hero-decoration" aria-hidden="true">🎮</div>
     <img class="hero-img" src="hero.jpg" alt="" onerror="this.remove()">
+  </section>
+
+  <section class="section novedades" id="novedades" aria-label="Novedades">
+    <div class="section-head"><h2>NOVEDADES</h2><p>Lo último que llegó a la tienda. Toca una imagen para ver el precio.</p></div>
+    <div class="nv" id="nv">
+      <button class="nv-btn l" type="button" data-nv="-1" aria-label="Anterior">‹</button>
+      <div class="nv-track" id="nvTrack"></div>
+      <button class="nv-btn r" type="button" data-nv="1" aria-label="Siguiente">›</button>
+      <div class="nv-dots" id="nvDots"></div>
+    </div>
   </section>
 
   <section class="benefits" aria-label="Ventajas">
@@ -462,7 +523,7 @@ body{background:#05060f}
         <option value="deal">Mayores descuentos</option>
       </select>
     </div>
-    <div class="count" id="count" aria-live="polite"></div>
+    <div class="view-bar" id="viewBar"><div class="count" id="count" aria-live="polite"></div><button type="button" class="view-toggle" id="viewToggle">▦ Ver en cuadrícula</button></div>
     <div class="products" id="productGrid"></div>
     <div class="empty" id="emptyMessage">No encontramos productos con esa búsqueda.</div>
     <div class="games" id="gamesPanel">
@@ -694,10 +755,30 @@ function openWA(message) {
 }
 
 /* Catálogo */
+let viewGrid = false;
+function cardHTML(p) {
+  const d = discount(p);
+  const buy = `<button class="buy" type="button" data-buy="${p.id}" ${p.stock ? "" : "disabled"}>CONSULTAR / COMPRAR</button>`;
+  const add = `<button class="filter" type="button" data-add="${p.id}" ${p.stock && hasPrice(p) ? "" : "disabled"}>${hasPrice(p) ? "＋ AGREGAR AL PEDIDO" : "PRECIO POR CONSULTAR"}</button>`;
+  return `<article class="product">
+      <div class="product-image" data-open="${p.id}">
+        ${!p.stock ? '<span class="soldout">AGOTADO</span>' : ""}
+        ${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" decoding="async" draggable="false" onerror="this.remove()">` : ""}
+        <span class="product-emoji" style="position:absolute;z-index:-1">${p.emoji}</span>
+        <div class="buttons ov">${buy}${add}</div>
+      </div>
+      <div class="product-info">
+        <div class="product-category">${esc(p.category)}</div>
+        <h3 data-open="${p.id}">${esc(p.name)}</h3>
+        <div class="prices"><span class="price${hasPrice(p) ? "" : " nop"}">${priceTxt(p)}</span>${p.stock ? '<span class="tag-ok">DISPONIBLE</span>' : ""}${d ? `<span class="off">-${d}%</span>` : ""}</div>
+        <div class="buttons st">${buy}${add}</div>
+      </div>
+    </article>`;
+}
 function renderProducts() {
   const isGame = GAME_CATS.includes(category);
   $("#gamesPanel").classList.toggle("open", isGame);
-  ["#productGrid", "#count", "#sort"].forEach(id => $(id).style.display = isGame ? "none" : "");
+  ["#productGrid", "#viewBar", "#sort"].forEach(id => $(id).style.display = isGame ? "none" : "");
   if (isGame) { $("#emptyMessage").style.display = "none"; if (gamesState === "idle") ensureGames(); else renderGames(); return; }
   const term = norm($("#searchInput").value.trim());
   const mode = $("#sort").value;
@@ -709,25 +790,23 @@ function renderProducts() {
   if (mode === "desc") list.sort((a, b) => (hasPrice(b) ? b.price : -1) - (hasPrice(a) ? a.price : -1));
   if (mode === "deal") list.sort((a, b) => discount(b) - discount(a));
 
-  $("#productGrid").innerHTML = list.map(p => {
-    const d = discount(p);
-    return `<article class="product">
-      <div class="product-image" data-open="${p.id}">
-        ${!p.stock ? '<span class="soldout">AGOTADO</span>' : ""}
-        ${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" decoding="async" onerror="this.remove()">` : ""}
-        <span class="product-emoji" style="position:absolute;z-index:-1">${p.emoji}</span>
-      </div>
-      <div class="product-info">
-        <div class="product-category">${esc(p.category)}</div>
-        <h3 data-open="${p.id}">${esc(p.name)}</h3>
-        <div class="prices"><span class="price${hasPrice(p) ? "" : " nop"}">${priceTxt(p)}</span>${p.stock ? '<span class="tag-ok">DISPONIBLE</span>' : ""}${d ? `<span class="off">-${d}%</span>` : ""}</div>
-        <div class="buttons">
-          <button class="buy" data-buy="${p.id}" ${p.stock ? "" : "disabled"}>CONSULTAR / COMPRAR</button>
-          <button class="filter" data-add="${p.id}" ${p.stock && hasPrice(p) ? "" : "disabled"}>${hasPrice(p) ? "＋ AGREGAR AL PEDIDO" : "PRECIO POR CONSULTAR"}</button>
-        </div>
-      </div>
-    </article>`;
-  }).join("");
+  const grid = $("#productGrid");
+  if (viewGrid) {
+    grid.className = "products";
+    grid.innerHTML = list.map(cardHTML).join("");
+  } else {
+    grid.className = "car-rows";
+    const groups = [];
+    if (category === "Todos") {
+      const order = [...CATEGORIES.filter(c => !GAME_CATS.includes(c)), ...new Set(list.map(p => p.category).filter(c => !CATEGORIES.includes(c)))];
+      order.forEach(c => { const items = list.filter(p => p.category === c); if (items.length) groups.push([c, items]); });
+    } else if (list.length) groups.push([category, list]);
+    grid.innerHTML = groups.map(([c, items]) =>
+      `<section class="car-row"><div class="car-head"><h3>${esc(c)}</h3><small>${items.length} ${items.length === 1 ? "producto" : "productos"}</small></div><div class="car"><button class="car-btn prev" type="button" data-car="-1" aria-label="Anterior" disabled>‹</button><div class="car-track">${items.map(cardHTML).join("")}</div><button class="car-btn next" type="button" data-car="1" aria-label="Siguiente">›</button></div></section>`
+    ).join("");
+    requestAnimationFrame(() => carUpdateAll());
+  }
+  $("#viewToggle").textContent = viewGrid ? "↔ Ver en carrusel" : "▦ Ver en cuadrícula";
 
   $("#emptyMessage").textContent = term ? "No encontramos productos con esa búsqueda." : "Muy pronto tendremos productos en esta categoría. ¡Consúltanos por WhatsApp!";
   $("#emptyMessage").style.display = list.length ? "none" : "block";
@@ -898,6 +977,17 @@ document.addEventListener("click", e => {
   if (rm) delete cart[rm.dataset.rm];
   if (inc || dec || rm) renderCart();
 
+  const nb = t.closest("[data-nv]");
+  if (nb) { nvPause = Date.now() + 9000; nvGo(nvIdx + Number(nb.dataset.nv)); }
+  const nd = t.closest("[data-nvdot]");
+  if (nd) { nvPause = Date.now() + 9000; nvGo(Number(nd.dataset.nvdot)); }
+  const ns = t.closest("[data-nvi]");
+  if (ns) { const i = Number(ns.dataset.nvi); if (i === nvIdx) goNovedad(NOVEDADES[i]); else { nvPause = Date.now() + 9000; nvGo(i); } }
+  const cb = t.closest("[data-car]");
+  if (cb) {
+    const tr = cb.closest(".car").querySelector(".car-track"), c = tr.querySelector(".product");
+    if (c) { const gap = parseFloat(getComputedStyle(tr).columnGap) || 16; tr.scrollBy({left: Number(cb.dataset.car) * (c.getBoundingClientRect().width + gap), behavior: "smooth"}); }
+  }
   const gl = t.closest("[data-gl]");
   if (gl) { $("#gSearch").value = gl.dataset.gl; renderGames(); }
   const gb = t.closest("[data-gi]");
@@ -1128,6 +1218,115 @@ function renderGames() {
 $("#gLetters").innerHTML = '<button class="g-l" data-gl="">Todos</button>' + "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map(l => `<button class="g-l" data-gl="${l}">${l}</button>`).join("");
 $("#gSearch").addEventListener("input", renderGames);
 $("#gStock").addEventListener("change", renderGames);
+
+/* ===== NOVEDADES (carrusel de portadas) y carruseles de productos ===== */
+/* NOVEDADES: cada línea es una imagen del carrusel. Para agregar una nueva, copia una línea y cambia los datos.
+   img:       nombre de la imagen que subes a GitHub (ej. "novedad-gta6.jpg"). Mejor panorámica, de unos 1600 x 840 px.
+   titulo:    texto que aparece sobre la imagen (y descripción para accesibilidad). sub: texto pequeño opcional. texto:false = no mostrar texto.
+   Al hacer clic, la persona va al precio. Elige UNA de estas opciones de destino:
+     producto: 2                              -> abre la página de ese producto (el id de la lista PRODUCTS)
+     plataforma: "Juegos PS5", buscar: "gta"  -> abre el listado de juegos de esa consola ya buscando ese nombre
+       (plataformas: "Juegos PS5", "Juegos PS4", "Juegos NSW2", "Juegos NSW1")
+     categoria: "Parlantes", buscar: "jbl"    -> abre esa categoría de productos (buscar es opcional)
+     url: "https://..."                       -> abre un enlace en otra pestaña */
+const NOVEDADES = [
+  {img: "novedad-gta6.jpg", titulo: "GTA VI", sub: "Mira el precio", emoji: "🚗", plataforma: "Juegos PS5", buscar: "gta"},
+  {img: "novedad-ps5pro.jpg", titulo: "PlayStation 5 PRO", sub: "La consola más potente", emoji: "🎮", producto: 2},
+  {img: "novedad-switch2.jpg", titulo: "Nintendo Switch 2", sub: "Ya disponible", emoji: "🕹️", producto: 10},
+  {img: "novedad-jbl.jpg", titulo: "Parlantes JBL", sub: "Arma tu fiesta", emoji: "🔊", categoria: "Parlantes", buscar: "jbl"}
+];
+const REDUCE_MOTION = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let nvIdx = 0, nvPause = 0, nvTimer = null, suppressClick = false, drag = null;
+const nvSlides = () => [...document.querySelectorAll("#nvTrack .nv-slide")];
+function nvUpdate() {
+  const tr = $("#nvTrack"), sl = nvSlides(); if (!sl.length) return;
+  const c = tr.scrollLeft + tr.clientWidth / 2;
+  let best = 0, bd = 1e9;
+  sl.forEach((s, i) => { const d = Math.abs(s.offsetLeft + s.clientWidth / 2 - c); if (d < bd) { bd = d; best = i; } });
+  nvIdx = best;
+  sl.forEach((s, i) => s.classList.toggle("on", i === best));
+  document.querySelectorAll("#nvDots .nv-dot").forEach((d, i) => d.classList.toggle("on", i === best));
+}
+function nvGo(i, smooth = true) {
+  const tr = $("#nvTrack"), sl = nvSlides(); if (!sl.length) return;
+  const s = sl[(i + sl.length) % sl.length];
+  tr.scrollTo({left: s.offsetLeft - (tr.clientWidth - s.clientWidth) / 2, behavior: smooth && !REDUCE_MOTION ? "smooth" : "auto"});
+}
+function goNovedad(n) {
+  if (!n) return;
+  if (n.url) { window.open(n.url, "_blank", "noopener"); return; }
+  if (n.producto && find(n.producto)) { openDetail(n.producto); return; }
+  const cat = n.plataforma || n.categoria || "Todos";
+  closeDetail();
+  if (GAME_CATS.includes(cat)) {
+    chooseCategory(cat);
+    $("#searchInput").value = "";
+    $("#gSearch").value = n.buscar || "";
+    renderGames();
+  } else {
+    $("#searchInput").value = n.buscar || "";
+    chooseCategory(cat);
+  }
+  $("#productos").scrollIntoView();
+}
+function renderNovedades() {
+  const sec = $("#novedades");
+  if (!NOVEDADES.length) { sec.style.display = "none"; return; }
+  $("#nvTrack").innerHTML = NOVEDADES.map((n, i) =>
+    `<div class="nv-slide" data-nvi="${i}" role="button" tabindex="0" aria-label="${esc(n.titulo)}: ver precio"><div class="nv-emoji" aria-hidden="true">${n.emoji || "🎮"}</div>${n.img ? `<img src="${esc(n.img)}" alt="${esc(n.titulo)}" ${i ? 'loading="lazy"' : ""} decoding="async" draggable="false" onerror="this.remove()">` : ""}${n.texto === false ? "" : `<div class="nv-cap"><b>${esc(n.titulo)}</b>${n.sub ? `<em>${esc(n.sub)}</em>` : ""}<span>Ver precio →</span></div>`}</div>`
+  ).join("");
+  $("#nvDots").innerHTML = NOVEDADES.map((n, i) => `<button type="button" class="nv-dot" data-nvdot="${i}" aria-label="Ir a ${esc(n.titulo)}"></button>`).join("");
+  $("#nv").classList.toggle("one", NOVEDADES.length < 2);
+  nvGo(0, false); nvUpdate();
+  $("#nvTrack").addEventListener("scroll", () => requestAnimationFrame(nvUpdate), {passive: true});
+  const nv = $("#nv");
+  nv.addEventListener("mouseenter", () => { nvPause = Date.now() + 36e5; });
+  nv.addEventListener("mouseleave", () => { nvPause = 0; });
+  ["pointerdown", "wheel", "touchstart"].forEach(ev => nv.addEventListener(ev, () => { nvPause = Date.now() + 9000; }, {passive: true}));
+  window.addEventListener("resize", () => { nvGo(nvIdx, false); nvUpdate(); });
+  if (!REDUCE_MOTION && NOVEDADES.length > 1) {
+    nvTimer = setInterval(() => { if (document.hidden || Date.now() < nvPause) return; nvGo(nvIdx + 1); }, 5000);
+  }
+}
+function carUpdate(tr) {
+  const car = tr.closest(".car"); if (!car) return;
+  const max = tr.scrollWidth - tr.clientWidth;
+  car.classList.toggle("nobtn", max <= 4);
+  const p = car.querySelector(".prev"), n = car.querySelector(".next");
+  if (p) p.disabled = tr.scrollLeft <= 2;
+  if (n) n.disabled = tr.scrollLeft >= max - 2;
+}
+function carUpdateAll() { document.querySelectorAll(".car-track").forEach(carUpdate); }
+document.addEventListener("scroll", e => { const t = e.target; if (t && t.classList && t.classList.contains("car-track")) carUpdate(t); }, true);
+window.addEventListener("resize", carUpdateAll);
+/* arrastrar con el mouse (en el celular se desliza con el dedo) */
+document.addEventListener("pointerdown", e => {
+  if (e.pointerType !== "mouse" || e.button !== 0) return;
+  const tr = e.target.closest(".car-track, .nv-track"); if (!tr || e.target.closest("button,a")) return;
+  drag = {tr, x: e.clientX, left: tr.scrollLeft, moved: false};
+});
+document.addEventListener("pointermove", e => {
+  if (!drag) return;
+  const dx = e.clientX - drag.x;
+  if (!drag.moved && Math.abs(dx) > 6) { drag.moved = true; drag.tr.classList.add("drag"); }
+  if (drag.moved) drag.tr.scrollLeft = drag.left - dx;
+});
+function endDrag() {
+  if (!drag) return;
+  const d = drag; drag = null; d.tr.classList.remove("drag");
+  if (d.moved) { suppressClick = true; setTimeout(() => { suppressClick = false; }, 0); }
+}
+document.addEventListener("pointerup", endDrag);
+document.addEventListener("pointercancel", endDrag);
+document.addEventListener("click", e => { if (suppressClick) { e.stopPropagation(); e.preventDefault(); } }, true);
+$("#viewToggle").onclick = () => { viewGrid = !viewGrid; renderProducts(); };
+document.addEventListener("keydown", e => {
+  if ((e.key === "Enter" || e.key === " ") && e.target.classList && e.target.classList.contains("nv-slide")) {
+    e.preventDefault(); const i = Number(e.target.dataset.nvi);
+    if (i === nvIdx) goNovedad(NOVEDADES[i]); else nvGo(i);
+  }
+});
+renderNovedades();
 
 $("#year").textContent = new Date().getFullYear();
 renderProducts();
