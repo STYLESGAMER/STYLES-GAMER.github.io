@@ -75,7 +75,6 @@ main{max-width:1300px;margin:auto;padding:0 24px}
 .product-image{aspect-ratio:1/1;position:relative;isolation:isolate;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .product-image img{width:100%;height:100%;object-fit:contain;transition:transform .25s}
 .product:hover img{transform:scale(1.05)}
-.product-emoji{font-size:75px}
 .sale,.soldout{position:absolute;left:10px;top:10px;background:var(--red);color:#fff;padding:6px 8px;border-radius:3px;font-size:10px;font-weight:900}
 .soldout{background:#555}
 .product-info{padding:15px;display:flex;flex-direction:column;flex:1}
@@ -363,7 +362,6 @@ body{background:#05060f}
 .nv.one .nv-slide{flex-basis:100%}
 .nv-slide.on{opacity:1;transform:none;border-color:#7c5cff;box-shadow:0 0 34px #7c5cff66}
 .nv-slide:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
-.nv-emoji{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:clamp(60px,12vw,150px);opacity:.3}
 .nv-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .nv-cap{position:absolute;left:0;right:0;bottom:0;padding:50px 22px 20px;background:linear-gradient(0deg,#000d,transparent);color:#fff;pointer-events:none}
 .nv-cap b{display:block;font-size:clamp(18px,3vw,34px);line-height:1.1;text-shadow:0 2px 14px #000}
@@ -638,46 +636,50 @@ const PRICES_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQaSAzS-
    El tipo de cambio y la suma se cambian en el convertidor, no aquí. */
 const GAMES_CSV = "juegos.csv";
 
+/* NOVEDADES DESDE GOOGLE SHEETS (opcional): pega el enlace CSV publicado de la pestaña "novedades".
+   Si lo dejas vacío, se usan las NOVEDADES que están escritas más abajo en este archivo. */
+const NOVEDADES_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vT1kAMa-N7AS3gVLW-QP9be3yXwiJ38PQmUEy7vXYxPXWP48AKzWmXV201TjMtR-N9IwhNZWa8F-sYV/pub?output=csv";
+
 /* Productos. stock:false => aparece como AGOTADO. image: usa tus propias fotos (ej. "img/ps5.webp"). */
 const PRODUCTS = [
-  {id:1,name:"PlayStation 5 SLIM (BASICA)",category:"Consolas",price:8400,oldPrice:8500,emoji:"🎮",stock:true,image:"ps5slim.jpg",images:["ps5slim.jpg","ps5slim2.jpg","Guía rápida y accesorios PS5.png"],
+  {id:1,name:"PlayStation 5 SLIM (BASICA)",category:"Consolas",price:9300,oldPrice:0,emoji:"🎮",stock:true,image:"ps5slim.jpg",images:["ps5slim.jpg", "ps5slim2.jpg", "Guía rápida y accesorios PS5.png"],
     description:"La PS5 Slim ofrece la potencia de la consola en un diseño más compacto y elegante. Disfruta de almacenamiento SSD ultrarrápido con tiempos de carga casi instantáneos, ray tracing para iluminación y reflejos realistas, juegos en alta resolución y el control DualSense con respuesta háptica y gatillos adaptativos.",
-    specs:["Plataforma: PS5","Modelo: Slim con lector","Consulta por WhatsApp la capacidad y el contenido de la caja"]},
+    specs:["Plataforma: PS5", "Modelo: Slim con lector", "Consulta por WhatsApp la capacidad y el contenido de la caja"]},
   {id:2,name:"PlayStation 5 PRO",category:"Consolas",price:17500,oldPrice:0,emoji:"🎮",stock:true,image:"ps5pro.jpg",images:["ps5pro.jpg"],
     description:"La PS5 Pro ofrece más potencia gráfica, ray tracing mejorado y juegos en alta resolución, para la mejor experiencia de PlayStation 5.",
-    specs:["Plataforma: PS5","Modelo: Pro","Consulta por WhatsApp la capacidad y el contenido de la caja"]},
-  {id:3,name:"PlayStation 5 SLIM +2 JUEGOS",category:"Consolas",price:8600,oldPrice:8750,emoji:"🎮",stock:true,image:"ps5slim+2juegos.jpg",images:["ps5slim+2juegos.jpg","ps5slim2.jpg","Guía rápida y accesorios PS5.png"],
+    specs:["Plataforma: PS5", "Modelo: Pro", "Consulta por WhatsApp la capacidad y el contenido de la caja"]},
+  {id:3,name:"PlayStation 5 SLIM +2 JUEGOS",category:"Consolas",price:9500,oldPrice:0,emoji:"🎮",stock:true,image:"ps5slim+2juegos.jpg",images:["ps5slim+2juegos.jpg", "ps5slim2.jpg", "Guía rápida y accesorios PS5.png"],
     description:"La PS5 Slim ofrece la potencia de la consola en un diseño más compacto y elegante. Disfruta de almacenamiento SSD ultrarrápido con tiempos de carga casi instantáneos, ray tracing para iluminación y reflejos realistas, juegos en alta resolución y el control DualSense con respuesta háptica y gatillos adaptativos.",
-    specs:["Plataforma: PS5","Modelo: Slim con lector","Consulta por WhatsApp la capacidad y el contenido de la caja"]},
-  {id:4,name:"PlayStation 5 SLIM +2 JUEGOS (DIGITAL)",category:"Consolas",price:7700,oldPrice:0,emoji:"🎮",stock:true,image:"ps5slim+2juegos.jpg",images:["ps5slim+2juegos.jpg","ps5slim2.jpg","Guía rápida y accesorios PS5.png"],
+    specs:["Plataforma: PS5", "Modelo: Slim con lector", "Consulta por WhatsApp la capacidad y el contenido de la caja"]},
+  {id:4,name:"PlayStation 5 SLIM +2 JUEGOS (DIGITAL)",category:"Consolas",price:8500,oldPrice:0,emoji:"🎮",stock:true,image:"ps5slim+2juegosdigital.jpg",images:["ps5slim+2juegosdigital.jpg", "Guía rápida y accesorios PS5.png"],
     description:"La PS5 Slim ofrece la potencia de la consola en un diseño más compacto y elegante. Disfruta de almacenamiento SSD ultrarrápido con tiempos de carga casi instantáneos, ray tracing para iluminación y reflejos realistas, juegos en alta resolución y el control DualSense con respuesta háptica y gatillos adaptativos.",
-    specs:["Plataforma: PS5","Modelo: Slim con lector","Consulta por WhatsApp la capacidad y el contenido de la caja"]},
+    specs:["Plataforma: PS5", "Modelo: Slim con lector", "Consulta por WhatsApp la capacidad y el contenido de la caja"]},
   {id:5,name:"PlayStation 5 WOLVERINE (Digital)",category:"Consolas",price:10800,oldPrice:0,emoji:"🎮",stock:true,image:"slim wolverine.jpg",images:["slim wolverine.jpg"],
     description:"La PS5 Slim ofrece la potencia de la consola en un diseño más compacto y elegante. Disfruta de almacenamiento SSD ultrarrápido con tiempos de carga casi instantáneos, ray tracing para iluminación y reflejos realistas, juegos en alta resolución y el control DualSense con respuesta háptica y gatillos adaptativos.",
-    specs:["Plataforma: PS5","Modelo: Slim DIGITAL","Consulta por WhatsApp la capacidad y el contenido de la caja"]},
-  {id:6,name:"PlayStation 5 SLIM (GHOST OF YOTEI)",category:"Consolas",price:10600,oldPrice:0,emoji:"🎮",stock:true,image:"ps5yotei.jpg",images:["ps5yotei.jpg"],
+    specs:["Plataforma: PS5", "Modelo: Slim DIGITAL", "Consulta por WhatsApp la capacidad y el contenido de la caja"]},
+  {id:6,name:"PlayStation 5 SLIM (GHOST OF YOTEI)",category:"Consolas",price:10600,oldPrice:0,emoji:"🎮",stock:false,image:"ps5yotei.jpg",images:["ps5yotei.jpg"],
     description:"La PS5 Slim ofrece la potencia de la consola en un diseño más compacto y elegante. Disfruta de almacenamiento SSD ultrarrápido con tiempos de carga casi instantáneos, ray tracing para iluminación y reflejos realistas, juegos en alta resolución y el control DualSense con respuesta háptica y gatillos adaptativos.",
-    specs:["Plataforma: PS5","Modelo: Slim con lector","Consulta por WhatsApp la capacidad y el contenido de la caja"]},
-  {id:7,name:"PlayStation 5 SLIM (FORTNITE)",category:"Consolas",price:8500,oldPrice:8500,emoji:"🎮",stock:false,image:"slim fortnite 2115web-1.jpg",images:["slim fortnite 2115web-1.jpg","ps5slim2.jpg","Guía rápida y accesorios PS5.png"],
+    specs:["Plataforma: PS5", "Modelo: Slim con lector", "Consulta por WhatsApp la capacidad y el contenido de la caja"]},
+  {id:7,name:"PlayStation 5 SLIM (FORTNITE)",category:"Consolas",price:8500,oldPrice:0,emoji:"🎮",stock:false,image:"slim fortnite 2115web-1.jpg",images:["slim fortnite 2115web-1.jpg", "ps5slim2.jpg", "Guía rápida y accesorios PS5.png"],
     description:"La PS5 Slim ofrece la potencia de la consola en un diseño más compacto y elegante. Disfruta de almacenamiento SSD ultrarrápido con tiempos de carga casi instantáneos, ray tracing para iluminación y reflejos realistas, juegos en alta resolución y el control DualSense con respuesta háptica y gatillos adaptativos.",
-    specs:["Plataforma: PS5","Modelo: Slim con lector","Consulta por WhatsApp la capacidad y el contenido de la caja"]},
-  {id:8,name:"PlayStation PORTAL",category:"Consolas",price:0,oldPrice:0,emoji:"🎮",stock:true,image:"playstation-portal.jpg",images:["playstation-portal.jpg"]},
-  {id:9,name:"Estación de Carga de PlayStation",category:"Accesorios",price:0,oldPrice:0,emoji:"🔌",stock:true,image:"estacion-de-carga-de-playstation.jpg",images:["estacion-de-carga-de-playstation.jpg"]},
+    specs:["Plataforma: PS5", "Modelo: Slim con lector", "Consulta por WhatsApp la capacidad y el contenido de la caja"]},
+  {id:8,name:"PlayStation PORTAL",category:"Consolas",price:3100,oldPrice:0,emoji:"🎮",stock:true,image:"playstation-portal.jpg",images:["playstation-portal.jpg"]},
+  {id:9,name:"Estación de Carga de PlayStation",category:"Accesorios",price:520,oldPrice:0,emoji:"🔌",stock:true,image:"estacion-de-carga-de-playstation.jpg",images:["estacion-de-carga-de-playstation.jpg"]},
   {id:10,name:"Nintendo Switch 2",category:"Consolas",price:6900,oldPrice:0,emoji:"🕹️",stock:true,image:"nintendo 2 web.jpg",images:["nintendo 2 web.jpg"],
     description:"Consola Nintendo Switch 2 para jugar en casa o donde quieras, con pantalla más grande, mejor rendimiento y los controles Joy-Con 2.",
-    specs:["Plataforma: Nintendo Switch 2","Consulta por WhatsApp el contenido de la caja y los juegos incluidos"]},
-  {id:11,name:"Nintendo Switch",category:"Consolas",price:4600,oldPrice:0,emoji:"🕹️",stock:true,image:"nintendo oled web-1.jpg",images:["nintendo oled web-1.jpg"],
+    specs:["Plataforma: Nintendo Switch 2", "Consulta por WhatsApp el contenido de la caja y los juegos incluidos"]},
+  {id:11,name:"Nintendo Switch OLED",category:"Consolas",price:4600,oldPrice:0,emoji:"🕹️",stock:true,image:"nintendo oled web-1.jpg",images:["nintendo oled web-1.jpg"],
     description:"Consola Nintendo Switch para jugar en la TV o en modo portátil, con controles Joy-Con y un gran catálogo de juegos.",
-    specs:["Plataforma: Nintendo Switch","Consulta por WhatsApp el modelo y el contenido de la caja"]},
-  {id:12,name:"Control inalámbrico PS5",category:"Mandos PlayStation",price:780,oldPrice:820,emoji:"🕹️",stock:true,image:"mandosps5colores.jpg",images:["mandosps5colores.jpg"]},
-  {id:13,name:"Mando PS5 EDGE",category:"Mandos PlayStation",price:0,oldPrice:0,emoji:"🎮",stock:true,image:"mando-ps5-edge.jpg",images:["mando-ps5-edge.jpg"]},
-  {id:14,name:"Mando PS5 FORTNITE",category:"Mandos PlayStation",price:0,oldPrice:0,emoji:"🎮",stock:true,image:"mando-ps5-fortnite.jpg",images:["mando-ps5-fortnite.jpg"]},
-  {id:15,name:"Mando PS5 DEATH STRANDING",category:"Mandos PlayStation",price:0,oldPrice:0,emoji:"🎮",stock:true,image:"mando-ps5-death-stranding.jpg",images:["mando-ps5-death-stranding.jpg"]},
-  {id:16,name:"Mando PS5 GENSHIN IMPACT",category:"Mandos PlayStation",price:0,oldPrice:0,emoji:"🎮",stock:true,image:"mando-ps5-genshin-impact.jpg",images:["mando-ps5-genshin-impact.jpg"]},
-  {id:17,name:"Mando PS5 POP",category:"Mandos PlayStation",price:0,oldPrice:0,emoji:"🎮",stock:true,image:"mando-ps5-pop.jpg",images:["mando-ps5-pop.jpg"]},
-  {id:18,name:"Audífonos PS5",category:"Accesorios",price:1200,oldPrice:0,emoji:"🎧",stock:false,image:"https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=600&q=80",images:["https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=600&q=80"]},
-  {id:21,name:"Lector de discos PS5",category:"Accesorios",price:1300,oldPrice:0,emoji:"🖱️",stock:false,image:"",images:[]},
-  {id:22,name:"PlayStation 4 SLIM",category:"Consolas",price:4200,oldPrice:4500,emoji:"🎮",stock:true,image:"https://images.unsplash.com/photo-1486401899868-0e435ed85128?auto=format&fit=crop&w=600&q=80",images:["https://images.unsplash.com/photo-1486401899868-0e435ed85128?auto=format&fit=crop&w=600&q=80"]},
+    specs:["Plataforma: Nintendo Switch", "Consulta por WhatsApp el modelo y el contenido de la caja"]},
+  {id:12,name:"Control inalámbrico PS5",category:"Mandos PlayStation",price:800,oldPrice:820,emoji:"🕹️",stock:true,image:"mandosps5colores.jpg",images:["mandosps5colores.jpg"]},
+  {id:13,name:"Mando PS5 EDGE",category:"Mandos PlayStation",price:2840,oldPrice:0,emoji:"🎮",stock:true,image:"mando-ps5-edge.jpg",images:["mando-ps5-edge.jpg"]},
+  {id:14,name:"Mando PS5 FORTNITE",category:"Mandos PlayStation",price:1500,oldPrice:0,emoji:"🎮",stock:true,image:"mando-ps5-fortnite.jpg",images:["mando-ps5-fortnite.jpg"]},
+  {id:15,name:"Mando PS5 DEATH STRANDING",category:"Mandos PlayStation",price:1500,oldPrice:0,emoji:"🎮",stock:true,image:"mando-ps5-death-stranding.jpg",images:["mando-ps5-death-stranding.jpg"]},
+  {id:16,name:"Mando PS5 GENSHIN IMPACT",category:"Mandos PlayStation",price:1200,oldPrice:0,emoji:"🎮",stock:true,image:"mando-ps5-genshin-impact.jpg",images:["mando-ps5-genshin-impact.jpg"]},
+  {id:17,name:"Mando PS5 HYPERPOP",category:"Mandos PlayStation",price:920,oldPrice:0,emoji:"🎮",stock:true,image:"mando-ps5-pop.jpg",images:["mando-ps5-pop.jpg", "mando-ps5-popVERDE.jpg"]},
+  {id:18,name:"Audífonos PS5 PULSE (ELITE)",category:"Accesorios",price:1940,oldPrice:0,emoji:"🎧",stock:true,image:"AUDIFONOSELITE.jpg",images:["AUDIFONOSELITE.jpg", "AUDIFONOSELITE2.jpg"]},
+  {id:21,name:"Lector de discos PS5",category:"Accesorios",price:1550,oldPrice:0,emoji:"🖱️",stock:true,image:"LECTORDEDISCOS.jpg",images:["LECTORDEDISCOS.jpg"]},
+  {id:22,name:"PlayStation 4 PRO (Medio uso)",category:"Consolas",price:4200,oldPrice:4500,emoji:"🎮",stock:true,image:"https://images.unsplash.com/photo-1486401899868-0e435ed85128?auto=format&fit=crop&w=600&q=80",images:["https://images.unsplash.com/photo-1486401899868-0e435ed85128?auto=format&fit=crop&w=600&q=80"]},
   {id:23,name:"JBL PARTYBOX 720",category:"Parlantes",price:0,oldPrice:0,emoji:"🔊",stock:true,image:"jbl-partybox-720.jpg",images:["jbl-partybox-720.jpg"]},
   {id:24,name:"JBL EON ONE COMPACT",category:"Parlantes",price:0,oldPrice:0,emoji:"🔊",stock:true,image:"jbl-eon-one-compact.jpg",images:["jbl-eon-one-compact.jpg"]},
   {id:25,name:"JBL PARTYBOX 520",category:"Parlantes",price:0,oldPrice:0,emoji:"🔊",stock:true,image:"jbl-partybox-520.jpg",images:["jbl-partybox-520.jpg"]},
@@ -698,7 +700,7 @@ const PRODUCTS = [
   {id:40,name:"JBL MICROFONO",category:"Parlantes",price:0,oldPrice:0,emoji:"🎤",stock:true,image:"jbl-microfono.jpg",images:["jbl-microfono.jpg"]},
   {id:41,name:"JBL FLIP 7",category:"Parlantes",price:0,oldPrice:0,emoji:"🔊",stock:true,image:"jbl-flip-7.jpg",images:["jbl-flip-7.jpg"]},
   {id:42,name:"JBL GRIP",category:"Parlantes",price:0,oldPrice:0,emoji:"🔊",stock:true,image:"jbl-grip.jpg",images:["jbl-grip.jpg"],
-    specs:["Marca: JBL","Colores disponibles: Azul · Rojo · Negro"]},
+    specs:["Marca: JBL", "Colores disponibles: Azul · Rojo · Negro"]},
   {id:43,name:"JBL CLIP 5",category:"Parlantes",price:0,oldPrice:0,emoji:"🔊",stock:true,image:"jbl-clip-5.jpg",images:["jbl-clip-5.jpg"]},
   {id:44,name:"JBL GO 5",category:"Parlantes",price:0,oldPrice:0,emoji:"🔊",stock:true,image:"jbl-go-5.jpg",images:["jbl-go-5.jpg"]},
   {id:45,name:"JBL AUDÍFONOS XBOX 360",category:"Parlantes",price:0,oldPrice:0,emoji:"🎧",stock:true,image:"jbl-audifonos-xbox-360.jpg",images:["jbl-audifonos-xbox-360.jpg"]},
@@ -706,17 +708,17 @@ const PRODUCTS = [
   {id:47,name:"ESTUCHE JBL PARTYBOX 120",category:"Parlantes",price:0,oldPrice:0,emoji:"💼",stock:true,image:"estuche-jbl-partybox-120.jpg",images:["estuche-jbl-partybox-120.jpg"]},
   {id:48,name:"BOSE S1 PRO PLUS",category:"Parlantes",price:0,oldPrice:0,emoji:"🔊",stock:true,image:"bose-s1-pro-plus.jpg",images:["bose-s1-pro-plus.jpg"]},
   {id:51,name:"DualShock 4 (PS4) Clon",category:"Mandos PlayStation",price:380,oldPrice:0,emoji:"🎮",stock:true,image:"dualshock-4-ps4.jpg",images:["dualshock-4-ps4.jpg"]},
-  {id:52,name:"Joy-Con NW2",category:"Mandos Nintendo",price:1500,oldPrice:0,emoji:"🕹️",stock:true,image:"joy-con-nw2.jpg",images:["joy-con-nw2.jpg"]},
+  {id:52,name:"Joy-Con NW2",category:"Mandos Nintendo",price:1460,oldPrice:0,emoji:"🕹️",stock:true,image:"joy-con-nw2.jpg",images:["joy-con-nw2.jpg"]},
   {id:53,name:"Pro Controller NW2",category:"Mandos Nintendo",price:1520,oldPrice:0,emoji:"🕹️",stock:true,image:"pro-controller-nw2.jpg",images:["pro-controller-nw2.jpg"]},
-  {id:54,name:"Joy-Con NW1",category:"Mandos Nintendo",price:1020,oldPrice:0,emoji:"🕹️",stock:true,image:"joy-con-nw1.jpg",images:["joy-con-nw1.jpg"]},
-  {id:55,name:"Pro Controller NW1",category:"Mandos Nintendo",price:0,oldPrice:0,emoji:"🕹️",stock:true,image:"pro-controller-nw1.jpg",images:["pro-controller-nw1.jpg"]},
+  {id:54,name:"Joy-Con NW1",category:"Mandos Nintendo",price:1000,oldPrice:0,emoji:"🕹️",stock:true,image:"joy-con-nw1.jpg",images:["joy-con-nw1.jpg"]},
+  {id:55,name:"Pro Controller NW1",category:"Mandos Nintendo",price:1000,oldPrice:0,emoji:"🕹️",stock:true,image:"pro-controller-nw1.jpg",images:["pro-controller-nw1.jpg"]},
   {id:56,name:"Gift Card PlayStation Network",category:"Gift Cards",price:135,oldPrice:0,emoji:"🎁",stock:true,image:"gift-card-playstation-network.jpg",images:["gift-card-playstation-network.jpg"]},
   {id:57,name:"Gift Card Nintendo E-shop",category:"Gift Cards",price:140,oldPrice:0,emoji:"🎁",stock:true,image:"gift-card-nintendo-e-shop.jpg",images:["gift-card-nintendo-e-shop.jpg"]},
   {id:58,name:"Gift Card Xbox",category:"Gift Cards",price:0,oldPrice:0,emoji:"🎁",stock:false,image:"gift-card-xbox.jpg",images:["gift-card-xbox.jpg"]},
   {id:59,name:"Gift Card Steam",category:"Gift Cards",price:160,oldPrice:0,emoji:"🎁",stock:true,image:"gift-card-steam.jpg",images:["gift-card-steam.jpg"]},
   {id:60,name:"Gift Card Fortnite",category:"Gift Cards",price:0,oldPrice:0,emoji:"🎁",stock:false,image:"gift-card-fortnite.jpg",images:["gift-card-fortnite.jpg"]}
   /* Para agregar uno nuevo: copia una línea con un id NUEVO (61, 62...). No cambies los id de los demás. El orden de la tienda lo marca el orden de las filas de la hoja de Google.
-     Los VIDEOJUEGOS ya no van aquí: se leen de juegos.csv. Categorías: Consolas, Mandos PlayStation, Mandos Nintendo, Accesorios, Parlantes, Gift Cards */
+     Los VIDEOJUEGOS no van aquí: se leen de juegos.csv. Categorías: Consolas, Mandos PlayStation, Mandos Nintendo, Accesorios, Parlantes, Gift Cards */
 ];
 
 const $ = s => document.querySelector(s);
@@ -764,7 +766,6 @@ function cardHTML(p) {
       <div class="product-image" data-open="${p.id}">
         ${!p.stock ? '<span class="soldout">AGOTADO</span>' : ""}
         ${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" decoding="async" draggable="false" onerror="this.remove()">` : ""}
-        <span class="product-emoji" style="position:absolute;z-index:-1">${p.emoji}</span>
         <div class="buttons ov">${buy}${add}</div>
       </div>
       <div class="product-info">
@@ -866,7 +867,6 @@ function renderDetail() {
         ${imgs.length > 1 ? `<div class="thumbs">${imgs.map((src, i) => `<button class="thumb ${i === dIdx ? "on" : ""}" data-d-thumb="${i}" aria-label="Foto ${i + 1}"><img src="${esc(src)}" alt="" onerror="this.remove()"></button>`).join("")}</div>` : ""}
         <div class="stage">
           ${!p.stock ? '<span class="soldout">AGOTADO</span>' : ""}
-          <span class="em">${p.emoji}</span>
           ${imgs[dIdx] ? `<img src="${esc(imgs[dIdx])}" alt="${esc(p.name)}" onerror="this.remove()">` : ""}
           ${imgs.length > 1 ? `<button class="nav-a l" data-d-prev aria-label="Anterior">‹</button><button class="nav-a r" data-d-next aria-label="Siguiente">›</button><div class="dots">${imgs.map((src, i) => `<span class="dot ${i === dIdx ? "on" : ""}"></span>`).join("")}</div>` : ""}
         </div>
@@ -1220,7 +1220,7 @@ $("#gSearch").addEventListener("input", renderGames);
 $("#gStock").addEventListener("change", renderGames);
 
 /* ===== NOVEDADES (carrusel de portadas) y carruseles de productos ===== */
-/* NOVEDADES: cada línea es una imagen del carrusel. Para agregar una nueva, copia una línea y cambia los datos.
+/* NOVEDADES (se usan solo si NOVEDADES_CSV_URL está vacío o la hoja no carga): cada línea es una imagen del carrusel. Para agregar una nueva, copia una línea y cambia los datos.
    img:       nombre de la imagen que subes a GitHub (ej. "novedad-gta6.jpg"). Mejor panorámica, de unos 1600 x 840 px.
    titulo:    texto que aparece sobre la imagen (y descripción para accesibilidad). sub: texto pequeño opcional. texto:false = no mostrar texto.
    Al hacer clic, la persona va al precio. Elige UNA de estas opciones de destino:
@@ -1269,24 +1269,55 @@ function goNovedad(n) {
   }
   $("#productos").scrollIntoView();
 }
-function renderNovedades() {
+let nvReady = false;
+function drawNovedades() {
   const sec = $("#novedades");
   if (!NOVEDADES.length) { sec.style.display = "none"; return; }
+  sec.style.display = "";
   $("#nvTrack").innerHTML = NOVEDADES.map((n, i) =>
-    `<div class="nv-slide" data-nvi="${i}" role="button" tabindex="0" aria-label="${esc(n.titulo)}: ver precio"><div class="nv-emoji" aria-hidden="true">${n.emoji || "🎮"}</div>${n.img ? `<img src="${esc(n.img)}" alt="${esc(n.titulo)}" ${i ? 'loading="lazy"' : ""} decoding="async" draggable="false" onerror="this.remove()">` : ""}${n.texto === false ? "" : `<div class="nv-cap"><b>${esc(n.titulo)}</b>${n.sub ? `<em>${esc(n.sub)}</em>` : ""}<span>Ver precio →</span></div>`}</div>`
+    `<div class="nv-slide" data-nvi="${i}" role="button" tabindex="0" aria-label="${esc(n.titulo)}: ver precio">${n.img ? `<img src="${esc(n.img)}" alt="${esc(n.titulo)}" ${i ? 'loading="lazy"' : ""} decoding="async" draggable="false" onerror="this.remove()">` : ""}${n.texto === false ? "" : `<div class="nv-cap"><b>${esc(n.titulo)}</b>${n.sub ? `<em>${esc(n.sub)}</em>` : ""}<span>Ver precio →</span></div>`}</div>`
   ).join("");
   $("#nvDots").innerHTML = NOVEDADES.map((n, i) => `<button type="button" class="nv-dot" data-nvdot="${i}" aria-label="Ir a ${esc(n.titulo)}"></button>`).join("");
   $("#nv").classList.toggle("one", NOVEDADES.length < 2);
-  nvGo(0, false); nvUpdate();
-  $("#nvTrack").addEventListener("scroll", () => requestAnimationFrame(nvUpdate), {passive: true});
+  nvIdx = 0; nvGo(0, false); nvUpdate();
+}
+function initNovedades() {
+  if (nvReady) return; nvReady = true;
   const nv = $("#nv");
+  $("#nvTrack").addEventListener("scroll", () => requestAnimationFrame(nvUpdate), {passive: true});
   nv.addEventListener("mouseenter", () => { nvPause = Date.now() + 36e5; });
   nv.addEventListener("mouseleave", () => { nvPause = 0; });
   ["pointerdown", "wheel", "touchstart"].forEach(ev => nv.addEventListener(ev, () => { nvPause = Date.now() + 9000; }, {passive: true}));
   window.addEventListener("resize", () => { nvGo(nvIdx, false); nvUpdate(); });
-  if (!REDUCE_MOTION && NOVEDADES.length > 1) {
-    nvTimer = setInterval(() => { if (document.hidden || Date.now() < nvPause) return; nvGo(nvIdx + 1); }, 5000);
-  }
+  if (!REDUCE_MOTION) nvTimer = setInterval(() => { if (document.hidden || Date.now() < nvPause || NOVEDADES.length < 2) return; nvGo(nvIdx + 1); }, 5000);
+}
+async function loadNovedades() {
+  if (!NOVEDADES_CSV_URL) return;
+  try {
+    const res = await fetch(NOVEDADES_CSV_URL + (NOVEDADES_CSV_URL.includes("?") ? "&" : "?") + "t=" + Date.now(), {cache: "no-store"});
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const rows = parseCSV(await res.text());
+    const head = rows.shift().map(h => norm(h).trim().replace(/\s+/g, "_"));
+    const g = (r, k) => { const i = head.indexOf(k); return i >= 0 ? String(r[i] ?? "").trim() : ""; };
+    const list = [];
+    rows.forEach(r => {
+      if (["no", "0", "false", "oculto"].includes(norm(g(r, "visible")))) return;
+      const titulo = g(r, "titulo"), img = driveImg(g(r, "imagen"));
+      if (!titulo && !img) return;
+      const n = {img, titulo: titulo || "Novedad", sub: g(r, "subtitulo")};
+      const prod = Number(g(r, "producto")); if (prod) n.producto = prod;
+      const pl = g(r, "plataforma"); if (pl) n.plataforma = GAME_CATS.find(c => norm(c) === norm(pl)) || gamePlatform(pl) || pl;
+      const ca = g(r, "categoria"); if (ca) n.categoria = CATEGORIES.find(c => norm(c) === norm(ca)) || ca;
+      const bu = g(r, "buscar"); if (bu) n.buscar = bu;
+      const url = g(r, "url"); if (url) n.url = url;
+      if (norm(g(r, "mostrar_texto")) === "no") n.texto = false;
+      list.push(n);
+    });
+    if (!list.length) throw new Error("La hoja de novedades no tiene filas");
+    NOVEDADES.length = 0; list.forEach(n => NOVEDADES.push(n));
+    drawNovedades();
+    console.info("[Novedades] imágenes leídas de la hoja:", list.length);
+  } catch (err) { console.warn("No se pudieron cargar las novedades de la hoja; se usan las del código.", err); }
 }
 function carUpdate(tr) {
   const car = tr.closest(".car"); if (!car) return;
@@ -1326,7 +1357,7 @@ document.addEventListener("keydown", e => {
     if (i === nvIdx) goNovedad(NOVEDADES[i]); else nvGo(i);
   }
 });
-renderNovedades();
+drawNovedades(); initNovedades(); loadNovedades();
 
 $("#year").textContent = new Date().getFullYear();
 renderProducts();
