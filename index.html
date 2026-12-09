@@ -801,7 +801,12 @@ const WHATSAPP_NUMBER = "59168800449";
 
 /* CATÁLOGO DESDE GOOGLE SHEETS (opcional).
    Pega entre las comillas el enlace CSV publicado de tu hoja. Si lo dejas vacío, se usan los productos de este archivo. */
-const PRICES_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQxjLEFfjLbgal5LBu1LZt9wSstx8m3Hjxv1geS5Cgg5Pb_GKP26XWDGKMTZ9oUgLNWR-ihbDOC8jGt/pub?gid=1743245530&single=true&output=csv";
+const PRICES_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQaSAzS-A4JsLi1OUyHcKgAmmbZZaEO-MlolMSiuhFSfMHpHQ0Nlt84HEBc7Z-mtRS6nOvnC2fRKgU5/pub?gid=1700546632&single=true&output=csv";
+
+/* PARLANTES DESDE GOOGLE SHEETS (opcional).
+   Pega entre las comillas el enlace CSV publicado de tu hoja de PARLANTES. Si lo dejas vacío, se usan los parlantes de este archivo.
+   En esa hoja los id empiezan otra vez en 1: la tienda les suma 1000 por dentro para que no se mezclen con los de precios. */
+const PARLANTES_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQVcEWe39jmPen9pYwDEuovq3IudTm-c7NjNiFc33bmtnZVVKvFJ5BQMTLIsoJCIXIAZRq39dkZPqwu/pub?gid=349060452&single=true&output=csv";
 
 /* VIDEOJUEGOS: el inventario se lee de juegos.csv (solo cantidad, nombre y precio FINAL en Bs).
    Cada semana: abre convertidor-juegos.html en TU computadora, elige tu Excel y sube a GitHub el juegos.csv que genera.
@@ -858,44 +863,45 @@ const PRODUCTS = [
   {id:21,name:"Audífonos PS5 PULSE (ELITE)",category:"Accesorios",price:1940,oldPrice:0,stock:true,image:"AUDIFONOSELITE.jpg",images:["AUDIFONOSELITE.jpg", "AUDIFONOSELITE2.jpg"]},
   {id:24,name:"Lector de discos PS5",category:"Accesorios",price:1550,oldPrice:0,stock:true,image:"LECTORDEDISCOS.jpg",images:["LECTORDEDISCOS.jpg"]},
   {id:25,name:"PlayStation 4 PRO (Medio uso)",category:"Consolas PlayStation",price:4200,oldPrice:4500,stock:true,image:"https://images.unsplash.com/photo-1486401899868-0e435ed85128?auto=format&fit=crop&w=600&q=80",images:["https://images.unsplash.com/photo-1486401899868-0e435ed85128?auto=format&fit=crop&w=600&q=80"]},
-  {id:26,name:"JBL PARTYBOX 720",category:"Parlantes",price:0,oldPrice:0,stock:true,image:"jbl-partybox-720.jpg",images:["jbl-partybox-720.jpg"]},
-  {id:27,name:"JBL EON ONE COMPACT",category:"Parlantes",price:0,oldPrice:0,stock:true,image:"jbl-eon-one-compact.jpg",images:["jbl-eon-one-compact.jpg"]},
-  {id:28,name:"JBL PARTYBOX 520",category:"Parlantes",price:0,oldPrice:0,stock:true,image:"jbl-partybox-520.jpg",images:["jbl-partybox-520.jpg"]},
-  {id:29,name:"JBL PARTYBOX 330 NEGRO",category:"Parlantes",price:0,oldPrice:0,stock:true,image:"jbl-partybox-330-negro.jpg",images:["jbl-partybox-330-negro.jpg"]},
-  {id:30,name:"JBL PARTYBOX 330 BLANCO",category:"Parlantes",price:0,oldPrice:0,stock:true,image:"jbl-partybox-330-blanco.jpg",images:["jbl-partybox-330-blanco.jpg"]},
-  {id:31,name:"JBL PARTYBOX 320",category:"Parlantes",price:0,oldPrice:0,stock:true,image:"jbl-partybox-320.jpg",images:["jbl-partybox-320.jpg"]},
-  {id:32,name:"JBL BOOMBOX 4 BLANCO",category:"Parlantes",price:0,oldPrice:0,stock:true,image:"jbl-boombox-4-blanco.jpg",images:["jbl-boombox-4-blanco.jpg"]},
-  {id:33,name:"JBL BOOMBOX 4",category:"Parlantes",price:0,oldPrice:0,stock:true,image:"jbl-boombox-4.jpg",images:["jbl-boombox-4.jpg"]},
-  {id:34,name:"JBL BOOMBOX 3 WIFI",category:"Parlantes",price:0,oldPrice:0,stock:true,image:"jbl-boombox-3-wifi.jpg",images:["jbl-boombox-3-wifi.jpg"]},
-  {id:35,name:"JBL ENCORE 2 C/2 MICR.",category:"Parlantes",price:0,oldPrice:0,stock:true,image:"jbl-encore-2-c-2-micr.jpg",images:["jbl-encore-2-c-2-micr.jpg"]},
-  {id:36,name:"JBL ON THE GO 2 PLUS",category:"Parlantes",price:0,oldPrice:0,stock:true,image:"jbl-on-the-go-2-plus.jpg",images:["jbl-on-the-go-2-plus.jpg"]},
-  {id:37,name:"JBL ENCORE C/2 MICR.",category:"Parlantes",price:0,oldPrice:0,stock:true,image:"jbl-encore-c-2-micr.jpg",images:["jbl-encore-c-2-micr.jpg"]},
-  {id:38,name:"JBL PARTYBOX 130",category:"Parlantes",price:0,oldPrice:0,stock:true,image:"jbl-partybox-130.jpg",images:["jbl-partybox-130.jpg"]},
-  {id:39,name:"JBL XTREME 5",category:"Parlantes",price:0,oldPrice:0,stock:true,image:"jbl-xtreme-5.jpg",images:["jbl-xtreme-5.jpg"]},
-  {id:40,name:"JBL ENCORE 2 ESSENTIAL PLUS",category:"Parlantes",price:0,oldPrice:0,stock:true,image:"jbl-encore-2-essential-plus.jpg",images:["jbl-encore-2-essential-plus.jpg"]},
-  {id:41,name:"JBL CHARGE 6",category:"Parlantes",price:0,oldPrice:0,stock:true,image:"jbl-charge-6.jpg",images:["jbl-charge-6.jpg"]},
-  {id:42,name:"JBL MICROFONO EASY",category:"Parlantes",price:0,oldPrice:0,stock:true,image:"jbl-microfono-easy.jpg",images:["jbl-microfono-easy.jpg"]},
-  {id:43,name:"JBL MICROFONO",category:"Parlantes",price:0,oldPrice:0,stock:true,image:"jbl-microfono.jpg",images:["jbl-microfono.jpg"]},
-  {id:44,name:"JBL FLIP 7",category:"Parlantes",price:0,oldPrice:0,stock:true,image:"jbl-flip-7.jpg",images:["jbl-flip-7.jpg"]},
-  {id:45,name:"JBL GRIP",category:"Parlantes",price:0,oldPrice:0,stock:true,image:"jbl-grip.jpg",images:["jbl-grip.jpg"],
+  {id:28,name:"DualShock 4 (PS4) Clon",category:"Mandos PlayStation",price:380,oldPrice:0,stock:true,image:"dualshock-4-ps4.jpg",images:["dualshock-4-ps4.jpg"]},
+  {id:29,name:"Joy-Con NW2",category:"Mandos Nintendo",price:1400,oldPrice:0,stock:true,image:"joy-con-nw2.jpg",images:["joy-con-nw2.jpg"]},
+  {id:30,name:"Pro Controller NW2",category:"Mandos Nintendo",price:1500,oldPrice:0,stock:true,image:"pro-controller-nw2.jpg",images:["pro-controller-nw2.jpg"]},
+  {id:31,name:"Joy-Con NW1",category:"Mandos Nintendo",price:1000,oldPrice:0,stock:true,image:"joy-con-nw1.jpg",images:["joy-con-nw1.jpg"]},
+  {id:32,name:"Pro Controller NW1",category:"Mandos Nintendo",price:1020,oldPrice:0,stock:true,image:"pro-controller-nw1.jpg",images:["pro-controller-nw1.jpg"]},
+  {id:33,name:"Gift Card PlayStation Network",category:"Gift Cards",price:135,oldPrice:0,stock:true,image:"gift-card-playstation-network.jpg",images:["gift-card-playstation-network.jpg"]},
+  {id:34,name:"Gift Card Nintendo E-shop",category:"Gift Cards",price:140,oldPrice:0,stock:true,image:"gift-card-nintendo-e-shop.jpg",images:["gift-card-nintendo-e-shop.jpg"]},
+  {id:35,name:"Gift Card Xbox",category:"Gift Cards",price:0,oldPrice:0,stock:false,image:"gift-card-xbox.jpg",images:["gift-card-xbox.jpg"]},
+  {id:36,name:"Gift Card Steam",category:"Gift Cards",price:160,oldPrice:0,stock:true,image:"gift-card-steam.jpg",images:["gift-card-steam.jpg"]},
+  {id:37,name:"Gift Card Fortnite",category:"Gift Cards",price:0,oldPrice:0,stock:false,image:"gift-card-fortnite.jpg",images:["gift-card-fortnite.jpg"]},
+  {id:1001,name:"JBL PARTYBOX 720",category:"Parlantes",price:0,oldPrice:0,stock:true,image:"jbl-partybox-720.jpg",images:["jbl-partybox-720.jpg"]},
+  {id:1002,name:"JBL EON ONE COMPACT",category:"Parlantes",price:0,oldPrice:0,stock:true,image:"jbl-eon-one-compact.jpg",images:["jbl-eon-one-compact.jpg"]},
+  {id:1003,name:"JBL PARTYBOX 520",category:"Parlantes",price:0,oldPrice:0,stock:true,image:"jbl-partybox-520.jpg",images:["jbl-partybox-520.jpg"]},
+  {id:1004,name:"JBL PARTYBOX 330 NEGRO",category:"Parlantes",price:0,oldPrice:0,stock:true,image:"jbl-partybox-330-negro.jpg",images:["jbl-partybox-330-negro.jpg"]},
+  {id:1005,name:"JBL PARTYBOX 330 BLANCO",category:"Parlantes",price:0,oldPrice:0,stock:true,image:"jbl-partybox-330-blanco.jpg",images:["jbl-partybox-330-blanco.jpg"]},
+  {id:1006,name:"JBL PARTYBOX 320",category:"Parlantes",price:0,oldPrice:0,stock:true,image:"jbl-partybox-320.jpg",images:["jbl-partybox-320.jpg"]},
+  {id:1007,name:"JBL BOOMBOX 4 BLANCO",category:"Parlantes",price:0,oldPrice:0,stock:true,image:"jbl-boombox-4-blanco.jpg",images:["jbl-boombox-4-blanco.jpg"]},
+  {id:1008,name:"JBL BOOMBOX 4",category:"Parlantes",price:0,oldPrice:0,stock:true,image:"jbl-boombox-4.jpg",images:["jbl-boombox-4.jpg"]},
+  {id:1009,name:"JBL BOOMBOX 3 WIFI",category:"Parlantes",price:0,oldPrice:0,stock:true,image:"jbl-boombox-3-wifi.jpg",images:["jbl-boombox-3-wifi.jpg"]},
+  {id:1010,name:"JBL ENCORE 2 C/2 MICR.",category:"Parlantes",price:0,oldPrice:0,stock:true,image:"jbl-encore-2-c-2-micr.jpg",images:["jbl-encore-2-c-2-micr.jpg"]},
+  {id:1011,name:"JBL ON THE GO 2 PLUS",category:"Parlantes",price:0,oldPrice:0,stock:true,image:"jbl-on-the-go-2-plus.jpg",images:["jbl-on-the-go-2-plus.jpg"]},
+  {id:1012,name:"JBL ENCORE C/2 MICR.",category:"Parlantes",price:0,oldPrice:0,stock:true,image:"jbl-encore-c-2-micr.jpg",images:["jbl-encore-c-2-micr.jpg"]},
+  {id:1013,name:"JBL PARTYBOX 130",category:"Parlantes",price:0,oldPrice:0,stock:true,image:"jbl-partybox-130.jpg",images:["jbl-partybox-130.jpg"]},
+  {id:1014,name:"JBL XTREME 5",category:"Parlantes",price:0,oldPrice:0,stock:true,image:"jbl-xtreme-5.jpg",images:["jbl-xtreme-5.jpg"]},
+  {id:1015,name:"JBL ENCORE 2 ESSENTIAL PLUS",category:"Parlantes",price:0,oldPrice:0,stock:true,image:"jbl-encore-2-essential-plus.jpg",images:["jbl-encore-2-essential-plus.jpg"]},
+  {id:1016,name:"JBL CHARGE 6",category:"Parlantes",price:0,oldPrice:0,stock:true,image:"jbl-charge-6.jpg",images:["jbl-charge-6.jpg"]},
+  {id:1017,name:"JBL MICROFONO EASY",category:"Parlantes",price:0,oldPrice:0,stock:true,image:"jbl-microfono-easy.jpg",images:["jbl-microfono-easy.jpg"]},
+  {id:1018,name:"JBL MICROFONO",category:"Parlantes",price:0,oldPrice:0,stock:true,image:"jbl-microfono.jpg",images:["jbl-microfono.jpg"]},
+  {id:1019,name:"JBL FLIP 7",category:"Parlantes",price:0,oldPrice:0,stock:true,image:"jbl-flip-7.jpg",images:["jbl-flip-7.jpg"]},
+  {id:1020,name:"JBL GRIP",category:"Parlantes",price:0,oldPrice:0,stock:true,image:"jbl-grip.jpg",images:["jbl-grip.jpg"],
     specs:["Marca: JBL", "Colores disponibles: Azul · Rojo · Negro"]},
-  {id:46,name:"JBL CLIP 5",category:"Parlantes",price:0,oldPrice:0,stock:true,image:"jbl-clip-5.jpg",images:["jbl-clip-5.jpg"]},
-  {id:47,name:"JBL GO 5",category:"Parlantes",price:0,oldPrice:0,stock:true,image:"jbl-go-5.jpg",images:["jbl-go-5.jpg"]},
-  {id:48,name:"JBL AUDÍFONOS XBOX 360",category:"Parlantes",price:0,oldPrice:0,stock:true,image:"jbl-audifonos-xbox-360.jpg",images:["jbl-audifonos-xbox-360.jpg"]},
-  {id:49,name:"ESTUCHE JBL PARTYBOX 520",category:"Parlantes",price:0,oldPrice:0,stock:true,image:"estuche-jbl-partybox-520.jpg",images:["estuche-jbl-partybox-520.jpg"]},
-  {id:50,name:"ESTUCHE JBL PARTYBOX 120",category:"Parlantes",price:0,oldPrice:0,stock:true,image:"estuche-jbl-partybox-120.jpg",images:["estuche-jbl-partybox-120.jpg"]},
-  {id:51,name:"BOSE S1 PRO PLUS",category:"Parlantes",price:0,oldPrice:0,stock:true,image:"bose-s1-pro-plus.jpg",images:["bose-s1-pro-plus.jpg"]},
-  {id:54,name:"DualShock 4 (PS4) Clon",category:"Mandos PlayStation",price:380,oldPrice:0,stock:true,image:"dualshock-4-ps4.jpg",images:["dualshock-4-ps4.jpg"]},
-  {id:55,name:"Joy-Con NW2",category:"Mandos Nintendo",price:1400,oldPrice:0,stock:true,image:"joy-con-nw2.jpg",images:["joy-con-nw2.jpg"]},
-  {id:56,name:"Pro Controller NW2",category:"Mandos Nintendo",price:1500,oldPrice:0,stock:true,image:"pro-controller-nw2.jpg",images:["pro-controller-nw2.jpg"]},
-  {id:57,name:"Joy-Con NW1",category:"Mandos Nintendo",price:1000,oldPrice:0,stock:true,image:"joy-con-nw1.jpg",images:["joy-con-nw1.jpg"]},
-  {id:58,name:"Pro Controller NW1",category:"Mandos Nintendo",price:1020,oldPrice:0,stock:true,image:"pro-controller-nw1.jpg",images:["pro-controller-nw1.jpg"]},
-  {id:59,name:"Gift Card PlayStation Network",category:"Gift Cards",price:135,oldPrice:0,stock:true,image:"gift-card-playstation-network.jpg",images:["gift-card-playstation-network.jpg"]},
-  {id:60,name:"Gift Card Nintendo E-shop",category:"Gift Cards",price:140,oldPrice:0,stock:true,image:"gift-card-nintendo-e-shop.jpg",images:["gift-card-nintendo-e-shop.jpg"]},
-  {id:61,name:"Gift Card Xbox",category:"Gift Cards",price:0,oldPrice:0,stock:false,image:"gift-card-xbox.jpg",images:["gift-card-xbox.jpg"]},
-  {id:62,name:"Gift Card Steam",category:"Gift Cards",price:160,oldPrice:0,stock:true,image:"gift-card-steam.jpg",images:["gift-card-steam.jpg"]},
-  {id:63,name:"Gift Card Fortnite",category:"Gift Cards",price:0,oldPrice:0,stock:false,image:"gift-card-fortnite.jpg",images:["gift-card-fortnite.jpg"]}
-  /* Los id van en orden (1, 2, 3...) igual que las filas de la hoja de Google. Para un producto nuevo al final usa el id siguiente.
+  {id:1021,name:"JBL CLIP 5",category:"Parlantes",price:0,oldPrice:0,stock:true,image:"jbl-clip-5.jpg",images:["jbl-clip-5.jpg"]},
+  {id:1022,name:"JBL GO 5",category:"Parlantes",price:0,oldPrice:0,stock:true,image:"jbl-go-5.jpg",images:["jbl-go-5.jpg"]},
+  {id:1023,name:"JBL AUDÍFONOS XBOX 360",category:"Parlantes",price:0,oldPrice:0,stock:true,image:"jbl-audifonos-xbox-360.jpg",images:["jbl-audifonos-xbox-360.jpg"]},
+  {id:1024,name:"ESTUCHE JBL PARTYBOX 520",category:"Parlantes",price:0,oldPrice:0,stock:true,image:"estuche-jbl-partybox-520.jpg",images:["estuche-jbl-partybox-520.jpg"]},
+  {id:1025,name:"ESTUCHE JBL PARTYBOX 120",category:"Parlantes",price:0,oldPrice:0,stock:true,image:"estuche-jbl-partybox-120.jpg",images:["estuche-jbl-partybox-120.jpg"]},
+  {id:1026,name:"BOSE S1 PRO PLUS",category:"Parlantes",price:0,oldPrice:0,stock:true,image:"bose-s1-pro-plus.jpg",images:["bose-s1-pro-plus.jpg"]}
+  /* Los id van en orden (1, 2, 3...) igual que las filas de la hoja de precios. Para un producto nuevo al final usa el id siguiente.
+     Los PARLANTES usan id 1001, 1002...: es el id de su hoja de parlantes + 1000, para que no se mezclen con los de precios.
      Los VIDEOJUEGOS no van aquí: se leen de juegos.csv. Categorías: Consolas PlayStation, Mandos PlayStation, Consolas Nintendo, Mandos Nintendo, Accesorios, Parlantes, Gift Cards */
 ];
 
@@ -966,11 +972,11 @@ function syncHeader() { document.documentElement.style.setProperty("--hdr", ($("
    ===================================================================== */
 let category = "Todos", cart = {};
 try {
-  /* sg_cart4: los id se renumeraron, así un carrito viejo no termina con otro producto */
-  const saved = JSON.parse(localStorage.getItem("sg_cart4")) || {};
+  /* sg_cart5: los id se renumeraron, así un carrito viejo no termina con otro producto */
+  const saved = JSON.parse(localStorage.getItem("sg_cart5")) || {};
   Object.keys(saved).forEach(id => { const n = Math.floor(Number(saved[id])); if (n > 0) cart[id] = Math.min(n, 99); });
 } catch (e) {}
-const saveCart = () => { try { localStorage.setItem("sg_cart4", JSON.stringify(cart)); } catch (e) {} };
+const saveCart = () => { try { localStorage.setItem("sg_cart5", JSON.stringify(cart)); } catch (e) {} };
 const cartIds = () => Object.keys(cart).filter(id => find(id));
 const cartCount = () => cartIds().reduce((a, id) => a + cart[id], 0);
 const cartTotal = () => cartIds().reduce((s, id) => s + find(id).price * cart[id], 0);
@@ -1298,26 +1304,27 @@ const driveImg = u => {
 const splitList = v => String(v || "").split("|").map(x => x.trim()).filter(Boolean);
 const fresh = url => url + (url.includes("?") ? "&" : "?") + "t=" + Date.now();
 
-/* Catálogo desde Google Sheets (opcional) */
-async function loadCatalog() {
-  if (!PRICES_CSV_URL) return;
-  try {
-    const res = await fetch(fresh(PRICES_CSV_URL), {cache: "no-store"});
-    if (!res.ok) throw new Error("HTTP " + res.status);
-    const rows = parseCSV(await res.text());
-    const head = rows.shift().map(h => norm(h).trim().replace(/\s+/g, "_"));
-    const C = {};
-    ["id", "nombre", "categoria", "precio", "precio_anterior", "stock", "cantidad", "imagen", "imagenes", "descripcion", "especificaciones", "visible"].forEach(k => C[k] = head.indexOf(k));
-    if (C.id < 0) throw new Error("Falta la columna id");
-    const get = (r, k) => C[k] >= 0 ? String(r[C[k]] ?? "").trim() : "";
-    const created = [];
-    rows.forEach(r => {
-      const id = Number(get(r, "id")); if (!id) return;
+/* Catálogo desde Google Sheets (opcional): hoja de precios + hoja de parlantes.
+   Lee una hoja y aplica sus filas a PRODUCTS. offset: número que se suma a los id de esa hoja.
+   defCat: categoría si la fila no trae una. base: para ordenar las hojas una detrás de otra. */
+async function readSheet(url, offset, defCat, base, pos, created) {
+  const res = await fetch(fresh(url), {cache: "no-store"});
+  if (!res.ok) throw new Error("HTTP " + res.status);
+  const rows = parseCSV(await res.text());
+  const head = rows.shift().map(h => norm(h).trim().replace(/\s+/g, "_"));
+  const C = {};
+  ["id", "nombre", "categoria", "precio", "precio_anterior", "stock", "cantidad", "imagen", "imagenes", "descripcion", "especificaciones", "visible"].forEach(k => C[k] = head.indexOf(k));
+  if (C.id < 0) throw new Error("Falta la columna id");
+  const get = (r, k) => C[k] >= 0 ? String(r[C[k]] ?? "").trim() : "";
+  rows.forEach((r, i) => {
+      const n = Number(get(r, "id")); if (!n) return;
+      const id = n + offset;
+      if (!(id in pos)) pos[id] = base + i;
       const rc = get(r, "categoria"); if (GAME_CATS.includes(CATEGORIES.find(c => norm(c) === norm(rc)) || rc)) return;
       let p = find(id); const isNew = !p;
-      if (isNew) p = {id, name: "", category: "", price: 0, oldPrice: 0, stock: true, image: ""};
+      if (isNew) p = {id, name: "", category: defCat, price: 0, oldPrice: 0, stock: true, image: ""};
       const nombre = get(r, "nombre"); if (nombre) p.name = nombre;
-      const cat = get(r, "categoria");
+      const cat = get(r, "categoria") || defCat;
       /* Si en la hoja una consola dice solo "Consolas", se separa sola por marca */
       if (cat) p.category = norm(cat) === "consolas" ? (/nintendo|switch/.test(norm(p.name)) ? "Consolas Nintendo" : "Consolas PlayStation") : (CATEGORIES.find(c => norm(c) === norm(cat)) || cat);
       /* La hoja manda: lo que está vacío en la hoja queda vacío en la tienda */
@@ -1335,14 +1342,27 @@ async function loadCatalog() {
       const vi = norm(get(r, "visible"));
       if (["no", "0", "false", "oculto"].includes(vi)) p.hidden = true; else if (vi) p.hidden = false;
       if (isNew) { if (!p.name) return; PRODUCTS.push(p); created.push(p.id + " " + p.name); }
-    });
-    const pos = {}; rows.forEach((r, i) => { const id = Number(get(r, "id")); if (id && !(id in pos)) pos[id] = i; });
-    PRODUCTS.sort((a, b) => (pos[a.id] ?? 1e9) - (pos[b.id] ?? 1e9));
-    for (let i = PRODUCTS.length - 1; i >= 0; i--) if (PRODUCTS[i].hidden) PRODUCTS.splice(i, 1);
-    pruneCart();
-    console.info("[Catálogo] filas leídas de la hoja:", rows.length, "| productos nuevos creados desde la hoja:", created.length ? created.join(" ; ") : "ninguno");
-    renderProducts(); renderCart(); routeDetail();
-  } catch (err) { console.warn("No se pudo cargar el catálogo de la hoja de cálculo:", err); }
+  });
+  return rows.length;
+}
+async function loadCatalog() {
+  const sheets = [
+    {name: "precios", url: PRICES_CSV_URL, offset: 0, defCat: "", base: 0},
+    {name: "parlantes", url: PARLANTES_CSV_URL, offset: 1000, defCat: "Parlantes", base: 100000}
+  ].filter(s => s.url);
+  if (!sheets.length) return;
+  const pos = {}, created = [];
+  const results = await Promise.allSettled(sheets.map(s => readSheet(s.url, s.offset, s.defCat, s.base, pos, created)));
+  results.forEach((r, i) => {
+    if (r.status === "fulfilled") console.info("[Catálogo] hoja de " + sheets[i].name + ": " + r.value + " filas");
+    else console.warn("No se pudo cargar la hoja de " + sheets[i].name + "; se usan los productos de este archivo.", r.reason);
+  });
+  if (!results.some(r => r.status === "fulfilled")) return;
+  if (created.length) console.info("[Catálogo] productos nuevos creados desde la hoja:", created.join(" ; "));
+  PRODUCTS.sort((a, b) => (pos[a.id] ?? 1e9) - (pos[b.id] ?? 1e9));
+  for (let i = PRODUCTS.length - 1; i >= 0; i--) if (PRODUCTS[i].hidden) PRODUCTS.splice(i, 1);
+  pruneCart();
+  renderProducts(); renderCart(); routeDetail();
 }
 
 /* =====================================================================
@@ -1619,7 +1639,7 @@ document.addEventListener("keydown", e => {
 /* =====================================================================
    INICIO
    ===================================================================== */
-if (!PRICES_CSV_URL) pruneCart();
+if (!PRICES_CSV_URL && !PARLANTES_CSV_URL) pruneCart();
 $("#year").textContent = new Date().getFullYear();
 syncHeader();
 window.addEventListener("resize", syncHeader);
