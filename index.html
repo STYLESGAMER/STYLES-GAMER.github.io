@@ -328,6 +328,8 @@ main{max-width:var(--wrap);margin:auto;padding:0 var(--pad)}
 .g-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .g-qty{padding:5px 8px;border-radius:4px;background:#22c55e26;color:var(--green);font:700 12px/1 var(--font-display);letter-spacing:.02em;white-space:nowrap}
 .g-game.out .g-qty{background:#e11d4829;color:#fb7185}
+.g-stk{display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+.g-prov{font:700 11px/1 var(--font-display);letter-spacing:.06em;color:var(--muted)}
 .g-price{font:700 22px/1 var(--font-display);color:var(--gold)}
 .g-price.nop{font-size:14px;color:var(--cyan)}
 .g-b{display:inline-flex;align-items:center;gap:6px;margin-left:auto;padding:9px 12px;border:0;border-radius:var(--r-sm);background:var(--wa);color:#04210f;font-size:13px;font-weight:700}
@@ -819,10 +821,13 @@ const PRICES_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vR772GEc
    En esa hoja los id empiezan otra vez en 1: la tienda les suma 1000 por dentro para que no se mezclen con los de precios. */
 const PARLANTES_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQVcEWe39jmPen9pYwDEuovq3IudTm-c7NjNiFc33bmtnZVVKvFJ5BQMTLIsoJCIXIAZRq39dkZPqwu/pub?gid=349060452&single=true&output=csv";
 
-/* VIDEOJUEGOS: el inventario se lee de juegos.csv (solo cantidad, nombre y precio FINAL en Bs).
-   Cada semana: abre convertidor-juegos.html en TU computadora, elige tu Excel y sube a GitHub el juegos.csv que genera.
-   El tipo de cambio y la suma se cambian en el convertidor, no aquí. */
+/* VIDEOJUEGOS: el inventario se lee de juegos.csv (cantidad, nombre, precio FINAL en Bs y proveedor C1/C2/C3).
+   Cada semana: abre convertidor-juegos.html en TU computadora, sube las listas de C1, C2 y C3 y sube a GitHub el juegos.csv que genera.
+   El tipo de cambio y la suma se cambian en el convertidor, no aquí.
+   Si la cantidad viene vacía (listas sin cantidad), el juego se muestra como "Disponible". */
 const GAMES_CSV = "juegos.csv";
+/* Muestra arriba del stock de cada juego de quién es el precio (C1, C2 o C3). Pon false para ocultarlo. */
+const MOSTRAR_PROVEEDOR = true;
 
 /* NOVEDADES DESDE GOOGLE SHEETS (opcional): pega el enlace CSV publicado de la pestaña "novedades".
    Si lo dejas vacío, se usan las NOVEDADES que están escritas más abajo en este archivo. */
@@ -1444,7 +1449,7 @@ async function loadCatalog() {
 let GAMES = {}, GAME_DATES = {}, gamesState = "idle";
 
 /* -- funciones puras de juegos -- */
-const gameMatches = (g, q, onlyStock) => (!onlyStock || g.q > 0) && (!q || (q.length === 1 ? norm(g.n).startsWith(q) : norm(g.n).includes(q)));
+const gameMatches = (g, q, onlyStock) => (!onlyStock || g.ok) &&(!q || (q.length === 1 ? norm(g.n).startsWith(q) : norm(g.n).includes(q)));
 function gamePlatform(v) {
   const s = norm(String(v)).replace(/[^a-z0-9]+/g, " ").trim();
   if (/\bps5\b/.test(s)) return "Juegos PS5";
@@ -1456,15 +1461,16 @@ function gamePlatform(v) {
 function parseGamesCSV(text) {
   const rows = parseCSV(text);
   const head = rows.shift().map(h => norm(h).trim().replace(/\s+/g, "_"));
-  const ip = head.indexOf("plataforma"), iq = head.indexOf("cantidad"), id = head.indexOf("actualizado");
+  const ip = head.indexOf("plataforma"), iq = head.indexOf("cantidad"), id = head.indexOf("actualizado"), iv = head.indexOf("proveedor");
   const iname = head.findIndex(h => h === "juego" || h === "nombre"), ipr = head.findIndex(h => h.startsWith("precio"));
   if (ip < 0 || iname < 0) throw new Error("juegos.csv debe tener las columnas plataforma, cantidad, juego y precio_bs");
   const out = {}, dates = {};
   rows.forEach(r => {
     const cat = gamePlatform(r[ip]), n = String(r[iname] ?? "").replace(/\s+/g, " ").trim();
     if (!cat || !n) return;
-    const q = Number(r[iq]), p = ipr >= 0 ? parseNum(r[ipr] ?? "") : 0;
-    (out[cat] = out[cat] || []).push({q: Number.isFinite(q) && q > 0 ? q : 0, n, p: p > 0 ? p : 0});
+    const qs = iq >= 0 ? String(r[iq] ?? "").trim() : "", q = Number(qs), p = ipr >= 0 ? parseNum(r[ipr] ?? "") : 0;
+    const qty = qs !== "" && Number.isFinite(q) && q > 0 ? q : 0;
+    (out[cat] = out[cat] || []).push({q: qty, ok: qty > 0 || (qs === "" && p > 0), n, p: p > 0 ? p : 0, c: iv >= 0 ? String(r[iv] ?? "").trim() : ""});
     if (id >= 0 && r[id] && !dates[cat]) dates[cat] = String(r[id]).trim();
   });
   Object.values(out).forEach(l => l.sort((a, b) => norm(a.n).localeCompare(norm(b.n))));
@@ -1488,7 +1494,7 @@ async function ensureGames() {
   } catch (err) {
     console.warn("[Juegos] No se pudo leer " + GAMES_CSV + "; se usa la lista de respaldo.", err);
     GAMES = {}; GAME_DATES = {};
-    Object.keys(GAMES_RESPALDO).forEach(k => { GAMES[k] = GAMES_RESPALDO[k].map(([q, n, p]) => ({q, n, p})); GAME_DATES[k] = GAMES_RESPALDO_FECHA; });
+    Object.keys(GAMES_RESPALDO).forEach(k => { GAMES[k] = GAMES_RESPALDO[k].map(([q, n, p]) => ({q, ok: q > 0, n, p, c: ""})); GAME_DATES[k] = GAMES_RESPALDO_FECHA; });
     gamesState = "fallback";
   }
   renderGames();
@@ -1511,7 +1517,7 @@ function renderGames() {
   $("#gCount").textContent = view.length + " de " + all.length + " juegos";
   box.innerHTML = view.length
     ? view.map(([g, i]) =>
-        `<div class="g-game${g.q > 0 ? "" : " out"}"><div class="g-name">${esc(g.n)}</div><div class="g-meta"><span class="g-qty">${g.q > 0 ? "Stock: " + g.q : "Agotado"}</span><span class="g-price${g.p ? "" : " nop"}">${g.p ? money(g.p) : "Consultar precio"}</span><button type="button" class="g-b" data-gi="${i}" aria-label="Consultar ${esc(g.n)} por WhatsApp">${icon("wa")}Consultar</button></div></div>`
+        `<div class="g-game${g.ok ? "" : " out"}"><div class="g-name">${esc(g.n)}</div><div class="g-meta"><span class="g-stk">${MOSTRAR_PROVEEDOR && g.c ? `<span class="g-prov">${esc(g.c)}</span>` : ""}<span class="g-qty">${g.q > 0 ? "Stock: " + g.q : g.ok ? "Disponible" : "Agotado"}</span></span><span class="g-price${g.p ? "" : " nop"}">${g.p ? money(g.p) : "Consultar precio"}</span><button type="button" class="g-b" data-gi="${i}" aria-label="Consultar ${esc(g.n)} por WhatsApp">${icon("wa")}Consultar</button></div></div>`
       ).join("")
     : '<p class="g-msg">No encontramos juegos con esa búsqueda. Prueba con otra palabra o escríbenos por WhatsApp.</p>';
   const d = GAME_DATES[cat];
